@@ -1,0 +1,1 @@
+{"rules":{"games":{"$gameId":{".read":"auth != null",".write":"auth != null","players":{"$uid":{".validate":"newData.hasChildren(['name','joinedAt']) && newData.child('name').isString()"}}}}}}
