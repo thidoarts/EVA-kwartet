@@ -10,9 +10,9 @@ const placeholder =
   `${import.meta.env.BASE_URL}assets/cards/placeholders/default-card.svg`;
 
 function Card({ card }) {
-const [src, setSrc] = useState(
-  `${import.meta.env.BASE_URL}${card.image.src}`
-);
+  const [src, setSrc] = useState(
+    `${import.meta.env.BASE_URL}${card.image.src}`
+  );
 
   return (
     <article className="card">
@@ -34,39 +34,25 @@ export default function App() {
     localStorage.getItem("eva-player") || "null"
   );
 
-  const [name, setName] = useState(
-    saved?.name || ""
-  );
-
-  const [joinCode, setJoinCode] =
-    useState("");
-
-  const [gameId, setGameId] =
-    useState(saved?.gameId || "");
-
-  const [game, setGame] =
-    useState(null);
-
-  const [error, setError] =
-    useState("");
+  const [name, setName] = useState(saved?.name || "");
+  const [joinCode, setJoinCode] = useState("");
+  const [gameId, setGameId] = useState(saved?.gameId || "");
+  const [game, setGame] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     if (!gameId) {
       return;
     }
 
-    return subscribe(
-      gameId,
-      setGame
-    );
+    return subscribe(gameId, setGame);
   }, [gameId]);
 
   async function create() {
     try {
       setError("");
 
-      const id =
-        await createGame(name);
+      const id = await createGame(name);
 
       setGameId(id);
     } catch (e) {
@@ -78,16 +64,20 @@ export default function App() {
     try {
       setError("");
 
-      const id =
-        await joinGame(
-          joinCode,
-          name
-        );
+      const id = await joinGame(
+        joinCode,
+        name
+      );
 
       setGameId(id);
     } catch (e) {
       setError(e.message);
     }
+  }
+
+  function leaveGame() {
+    localStorage.removeItem("eva-player");
+    location.reload();
   }
 
   if (!gameId) {
@@ -106,25 +96,19 @@ export default function App() {
             <input
               value={name}
               onChange={e =>
-                setName(
-                  e.target.value
-                )
+                setName(e.target.value)
               }
             />
           </label>
 
           <button
-            disabled={
-              name.trim().length < 2
-            }
+            disabled={name.trim().length < 2}
             onClick={create}
           >
             Nieuw spel
           </button>
 
-          <div className="or">
-            of
-          </div>
+          <div className="or">of</div>
 
           <label>
             Spelcode
@@ -167,31 +151,21 @@ export default function App() {
   }
 
   const player = JSON.parse(
-    localStorage.getItem(
-      "eva-player"
-    )
+    localStorage.getItem("eva-player")
   );
 
-  const players =
-    Object.entries(
-      game.players || {}
-    );
+  const players = Object.entries(
+    game.players || {}
+  );
 
   const myHand =
-    game.players?.[
-      player.uid
-    ]?.hand || [];
+    game.players?.[player.uid]?.hand || [];
 
-  if (
-    game.meta.status ===
-    "waiting"
-  ) {
+  if (game.meta.status === "waiting") {
     return (
       <main className="shell">
         <section>
-          <h1>
-            Lobby {gameId}
-          </h1>
+          <h1>Lobby {gameId}</h1>
 
           <p>
             Deel deze code of link in
@@ -203,30 +177,32 @@ export default function App() {
           <h2>Spelers</h2>
 
           <ul>
-            {players.map(
-              ([id, p]) => (
-                <li key={id}>
-                  {p.name}
-                  {p.isHost
-                    ? " (host)"
-                    : ""}
-                </li>
-              )
-            )}
+            {players.map(([id, p]) => (
+              <li key={id}>
+                {p.name}
+                {p.isHost
+                  ? " (host)"
+                  : ""}
+              </li>
+            ))}
           </ul>
 
           {game.meta.hostId ===
             player.uid && (
             <button
               onClick={() =>
-                startGame(
-                  gameId
-                )
+                startGame(gameId)
               }
             >
               Start spel
             </button>
           )}
+
+          <button
+            onClick={leaveGame}
+          >
+            Verlaat spel
+          </button>
 
           <p className="note">
             Lokale demomodus werkt
@@ -250,35 +226,42 @@ export default function App() {
           </span>
         </div>
 
-        <strong>
-          Beurt{" "}
-          {
-            game.state
-              .turnNumber
-          }
-        </strong>
+        <div
+          style={{
+            display: "flex",
+            gap: "1rem",
+            alignItems: "center"
+          }}
+        >
+          <strong>
+            Beurt {game.state.turnNumber}
+          </strong>
+
+          <button
+            onClick={leaveGame}
+          >
+            Verlaat spel
+          </button>
+        </div>
       </header>
 
       <aside>
         <h2>Score</h2>
 
-        {players.map(
-          ([id, p]) => (
-            <p
-              key={id}
-              className={
-                game.state
-                  .turnPlayerId ===
-                id
-                  ? "active"
-                  : ""
-              }
-            >
-              {p.name} ·{" "}
-              {p.quartets || 0}
-            </p>
-          )
-        )}
+        {players.map(([id, p]) => (
+          <p
+            key={id}
+            className={
+              game.state
+                .turnPlayerId === id
+                ? "active"
+                : ""
+            }
+          >
+            {p.name} ·{" "}
+            {p.quartets || 0}
+          </p>
+        ))}
       </aside>
 
       <section className="play">
@@ -294,9 +277,7 @@ export default function App() {
         </div>
 
         <section className="action">
-          <h2>
-            Vraag een kaart
-          </h2>
+          <h2>Vraag een kaart</h2>
 
           <label>
             Speler
@@ -305,19 +286,16 @@ export default function App() {
               {players
                 .filter(
                   ([id]) =>
-                    id !==
-                    player.uid
+                    id !== player.uid
                 )
-                .map(
-                  ([id, p]) => (
-                    <option
-                      key={id}
-                      value={id}
-                    >
-                      {p.name}
-                    </option>
-                  )
-                )}
+                .map(([id, p]) => (
+                  <option
+                    key={id}
+                    value={id}
+                  >
+                    {p.name}
+                  </option>
+                ))}
             </select>
           </label>
 
