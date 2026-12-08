@@ -1,4 +1,352 @@
-import{ref,set,get,onValue,update}from"firebase/database";import{db,ensureAuth,configured}from"./firebase";const localKey="eva-local-games";const code=()=>Math.random().toString(36).slice(2,8).toUpperCase();const now=()=>Date.now();function readLocal(){return JSON.parse(localStorage.getItem(localKey)||"{}")};function writeLocal(v){localStorage.setItem(localKey,JSON.stringify(v));window.dispatchEvent(new Event("eva-local-update"))};export async function createGame(name){const id=code();const user=await ensureAuth();const uid=user?.uid||crypto.randomUUID();const game={meta:{status:"waiting",hostId:uid,createdAt:now()},players:{[uid]:{name,joinedAt:now(),isHost:true,quartets:0,hand:[]}},state:{turnPlayerId:null,turnNumber:0,log:[]}};if(configured)await set(ref(db,`games/${id}`),game);else{const all=readLocal();all[id]=game;writeLocal(all)}localStorage.setItem("eva-player",JSON.stringify({uid,name,gameId:id}));return id}
-export async function joinGame(id,name){id=id.toUpperCase();const user=await ensureAuth();const uid=user?.uid||crypto.randomUUID();if(configured){const snap=await get(ref(db,`games/${id}`));if(!snap.exists())throw Error("Spel niet gevonden");await set(ref(db,`games/${id}/players/${uid}`),{name,joinedAt:now(),isHost:false,quartets:0,hand:[]})}else{const all=readLocal();if(!all[id])throw Error("Spel niet gevonden in deze browser");all[id].players[uid]={name,joinedAt:now(),isHost:false,quartets:0,hand:[]};writeLocal(all)}localStorage.setItem("eva-player",JSON.stringify({uid,name,gameId:id}));return id}
-export function subscribe(id,cb){if(configured)return onValue(ref(db,`games/${id}`),s=>cb(s.val()));const f=()=>cb(readLocal()[id]);f();window.addEventListener("eva-local-update",f);return()=>window.removeEventListener("eva-local-update",f)}
-export async function startGame(id){const p=JSON.parse(localStorage.getItem("eva-player"));if(configured)await update(ref(db,`games/${id}`),{"meta/status":"playing","state/turnPlayerId":p.uid,"state/turnNumber":1});else{const a=readLocal();a[id].meta.status="playing";a[id].state.turnPlayerId=p.uid;a[id].state.turnNumber=1;writeLocal(a)}}
+import React, { useEffect, useState } from "react";
+import {
+  createGame,
+  joinGame,
+  startGame,
+  subscribe
+} from "./gameService";
+
+const placeholder =
+  `${import.meta.env.BASE_URL}assets/cards/placeholders/default-card.svg`;
+
+function Card({ card }) {
+  const [src, setSrc] = useState(
+    `${import.meta.env.BASE_URL}${card.image.src}`
+  );
+
+  return (
+    <article className="card">
+      <img
+        src={src}
+        alt={card.image.alt}
+        onError={() => setSrc(placeholder)}
+      />
+
+      <h3>{card.title}</h3>
+
+      <p>{card.fact}</p>
+    </article>
+  );
+}
+
+export default function App() {
+  const saved = JSON.parse(
+    localStorage.getItem("eva-player") || "null"
+  );
+
+  const [name, setName] = useState(
+    saved?.name || ""
+  );
+
+  const [joinCode, setJoinCode] =
+    useState("");
+
+  const [gameId, setGameId] =
+    useState(saved?.gameId || "");
+
+  const [game, setGame] =
+    useState(null);
+
+  const [error, setError] =
+    useState("");
+
+  useEffect(() => {
+    if (!gameId) {
+      return;
+    }
+
+    return subscribe(
+      gameId,
+      setGame
+    );
+  }, [gameId]);
+
+  async function create() {
+    try {
+      setError("");
+
+      const id =
+        await createGame(name);
+
+      setGameId(id);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
+  async function join() {
+    try {
+      setError("");
+
+      const id =
+        await joinGame(
+          joinCode,
+          name
+        );
+
+      setGameId(id);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
+  if (!gameId) {
+    return (
+      <main className="shell">
+        <section className="hero">
+          <h1>EVA-Kwartet</h1>
+
+          <p>
+            Maak een spel of neem deel
+            met een spelcode.
+          </p>
+
+          <label>
+            Jouw naam
+            <input
+              value={name}
+              onChange={e =>
+                setName(
+                  e.target.value
+                )
+              }
+            />
+          </label>
+
+          <button
+            disabled={
+              name.trim().length < 2
+            }
+            onClick={create}
+          >
+            Nieuw spel
+          </button>
+
+          <div className="or">
+            of
+          </div>
+
+          <label>
+            Spelcode
+            <input
+              value={joinCode}
+              onChange={e =>
+                setJoinCode(
+                  e.target.value.toUpperCase()
+                )
+              }
+            />
+          </label>
+
+          <button
+            disabled={
+              !name ||
+              joinCode.length < 6
+            }
+            onClick={join}
+          >
+            Deelnemen
+          </button>
+
+          {error && (
+            <p className="error">
+              {error}
+            </p>
+          )}
+        </section>
+      </main>
+    );
+  }
+
+  if (!game) {
+    return (
+      <main className="shell">
+        <p>Spel laden...</p>
+      </main>
+    );
+  }
+
+  const player = JSON.parse(
+    localStorage.getItem(
+      "eva-player"
+    )
+  );
+
+  const players =
+    Object.entries(
+      game.players || {}
+    );
+
+  const myHand =
+    game.players?.[
+      player.uid
+    ]?.hand || [];
+
+  if (
+    game.meta.status ===
+    "waiting"
+  ) {
+    return (
+      <main className="shell">
+        <section>
+          <h1>
+            Lobby {gameId}
+          </h1>
+
+          <p>
+            Deel deze code of link in
+            Teams.
+          </p>
+
+          <code>{location.href}</code>
+
+          <h2>Spelers</h2>
+
+          <ul>
+            {players.map(
+              ([id, p]) => (
+                <li key={id}>
+                  {p.name}
+                  {p.isHost
+                    ? " (host)"
+                    : ""}
+                </li>
+              )
+            )}
+          </ul>
+
+          {game.meta.hostId ===
+            player.uid && (
+            <button
+              onClick={() =>
+                startGame(
+                  gameId
+                )
+              }
+            >
+              Start spel
+            </button>
+          )}
+
+          <p className="note">
+            Lokale demomodus werkt
+            in één browser. Vul
+            Firebase in voor meerdere
+            apparaten.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className="board">
+      <header>
+        <div>
+          <h1>EVA-Kwartet</h1>
+
+          <span>
+            Spel {gameId}
+          </span>
+        </div>
+
+        <strong>
+          Beurt{" "}
+          {
+            game.state
+              .turnNumber
+          }
+        </strong>
+      </header>
+
+      <aside>
+        <h2>Score</h2>
+
+        {players.map(
+          ([id, p]) => (
+            <p
+              key={id}
+              className={
+                game.state
+                  .turnPlayerId ===
+                id
+                  ? "active"
+                  : ""
+              }
+            >
+              {p.name} ·{" "}
+              {p.quartets || 0}
+            </p>
+          )
+        )}
+      </aside>
+
+      <section className="play">
+        <h2>Mijn kaarten</h2>
+
+        <div className="cards">
+          {myHand.map(card => (
+            <Card
+              key={card.id}
+              card={card}
+            />
+          ))}
+        </div>
+
+        <section className="action">
+          <h2>
+            Vraag een kaart
+          </h2>
+
+          <label>
+            Speler
+
+            <select>
+              {players
+                .filter(
+                  ([id]) =>
+                    id !==
+                    player.uid
+                )
+                .map(
+                  ([id, p]) => (
+                    <option
+                      key={id}
+                      value={id}
+                    >
+                      {p.name}
+                    </option>
+                  )
+                )}
+            </select>
+          </label>
+
+          <label>
+            Kaart
+
+            <select>
+              {myHand.map(card => (
+                <option
+                  key={card.id}
+                  value={card.id}
+                >
+                  {card.title}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <button
+            onClick={() =>
+              alert(
+                "Vraag kaart wordt in de volgende stap gekoppeld aan Firebase."
+              )
+            }
+          >
+            Vraag kaart
+          </button>
+        </section>
+      </section>
+    </main>
+  );
+}
