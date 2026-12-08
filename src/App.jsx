@@ -10,9 +10,9 @@ const placeholder =
   `${import.meta.env.BASE_URL}assets/cards/placeholders/default-card.svg`;
 
 function Card({ card }) {
-  const [src, setSrc] = useState(
-    `${import.meta.env.BASE_URL}${card.image.src}`
-  );
+const [src, setSrc] = useState(
+  `${import.meta.env.BASE_URL}${card.image.src}`
+);
 
   return (
     <article className="card">
