@@ -1,330 +1,197 @@
 import React, { useEffect, useState } from "react";
-import {
-  createGame,
-  joinGame,
-  startGame,
-  subscribe
-} from "./gameService";
+import { createGame, joinGame, startGame, subscribe } from "./gameService";
 
-const placeholder =
-  `${import.meta.env.BASE_URL}assets/cards/placeholders/default-card.svg`;
+const baseUrl = import.meta.env.BASE_URL;
+const placeholder = baseUrl + "assets/cards/placeholders/default-card.svg";
+
+const rules = [
+  { title: "1. Kies de thema's", text: "Kies minimaal 8 thema's. Wil je specialistische thema's gebruiken, combineer dan kaarten uit het basisdek met het aanvullende dek." },
+  { title: "2. Schud en deel", text: "Schud de gekozen kaarten en verdeel ze over de spelers. Een verschil van één kaart is toegestaan. Bij 2 spelers krijgt ieder 6 kaarten en gaat de rest op een trekstapel." },
+  { title: "3. Vraag een kaart", text: "Vraag aan een willekeurige medespeler één specifieke kaart. Dit mag alleen als je zelf al minstens één kaart uit dat kwartet hebt." },
+  { title: "4. Kaart gekregen?", text: "De andere speler geeft de gevraagde kaart. Je mag opnieuw vragen. Lees het feitje op de kaart voor als dat nog niet is gedaan." },
+  { title: "5. Kaart niet gekregen?", text: "Je beurt eindigt en de aangesproken speler is aan de beurt. Bij 2 spelers trek je daarnaast een kaart van de trekstapel, zolang die niet leeg is." },
+  { title: "6. Kwartet leggen", text: "Heb je alle 4 kaarten van een thema, zeg dan 'Kwartet!' en leg de set open op tafel." },
+  { title: "7. Bespreek de stelling", text: "Bespreek samen de stelling van een van de kaarten. Verbind het gesprek waar mogelijk aan recente werksituaties. Pas daarna telt het kwartet mee." },
+  { title: "8. Einde van het spel", text: "Degene die aan het einde de meeste kwartetten heeft verzameld, wint." }
+];
 
 function Card({ card }) {
-  const [src, setSrc] = useState(
-    `${import.meta.env.BASE_URL}${card.image.src}`
-  );
-
+  const imagePath = baseUrl + (card.image?.src || "");
+  const [src, setSrc] = useState(imagePath);
+  useEffect(() => setSrc(imagePath), [imagePath]);
   return (
     <article className="card">
-      <img
-        src={src}
-        alt={card.image.alt}
-        onError={() => setSrc(placeholder)}
-      />
-
+      <img src={src} alt={card.image?.alt || card.title} onError={() => {
+        if (src !== placeholder) setSrc(placeholder);
+      }} />
       <h3>{card.title}</h3>
-
       <p>{card.fact}</p>
     </article>
   );
 }
 
-export default function App() {
-  const saved = JSON.parse(
-    localStorage.getItem("eva-player") || "null"
-  );
+function RulesDialog({ onClose }) {
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
-  const [name, setName] = useState(saved?.name || "");
+  return (
+    <div role="presentation" onMouseDown={event => {
+      if (event.target === event.currentTarget) onClose();
+    }} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.65)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="rules-title" style={{ background: "white", color: "#17212b", borderRadius: 12, padding: 24, maxWidth: 680, width: "100%", maxHeight: "85vh", overflowY: "auto", boxSizing: "border-box" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+          <h2 id="rules-title">Spelregels EVA-Kwartet</h2>
+          <button type="button" onClick={onClose} aria-label="Sluit spelregels">Sluiten</button>
+        </div>
+        <p>Doel: verzamel zoveel mogelijk kwartetten van vier bij elkaar horende veiligheidskaarten.</p>
+        {rules.map(rule => (
+          <section key={rule.title} style={{ marginBottom: 16 }}>
+            <h3 style={{ marginBottom: 4 }}>{rule.title}</h3>
+            <p style={{ marginTop: 0 }}>{rule.text}</p>
+          </section>
+        ))}
+        <p style={{ fontSize: 13, opacity: 0.8 }}>Bron: RWS EVA Kaartspel, Kwartet spelregels DEF. Let op: niet alle spelregels zijn al geautomatiseerd in deze prototypeversie.</p>
+        <button type="button" onClick={onClose}>Terug naar het spel</button>
+      </section>
+    </div>
+  );
+}
+
+export default function App() {
+  const [name, setName] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("eva-player") || "null")?.name || ""; }
+    catch { return ""; }
+  });
   const [joinCode, setJoinCode] = useState("");
-  const [gameId, setGameId] = useState(saved?.gameId || "");
+  const [gameId, setGameId] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("eva-player") || "null")?.gameId || ""; }
+    catch { return ""; }
+  });
   const [game, setGame] = useState(null);
   const [error, setError] = useState("");
+  const [showRules, setShowRules] = useState(false);
 
   useEffect(() => {
-    if (!gameId) {
-      return;
-    }
-
+    if (!gameId) return;
     return subscribe(gameId, setGame);
   }, [gameId]);
 
   async function create() {
     try {
       setError("");
-
-      const id = await createGame(name);
-
-      setGameId(id);
-    } catch (e) {
-      setError(e.message);
-    }
+      setGameId(await createGame(name.trim()));
+    } catch (e) { setError(e.message); }
   }
 
   async function join() {
     try {
       setError("");
+      setGameId(await joinGame(joinCode.trim(), name.trim()));
+    } catch (e) { setError(e.message); }
+  }
 
-      const id = await joinGame(
-        joinCode,
-        name
-      );
-
-      setGameId(id);
-    } catch (e) {
-      setError(e.message);
-    }
+  async function start() {
+    try {
+      setError("");
+      await startGame(gameId);
+    } catch (e) { setError(e.message); }
   }
 
   function leaveGame() {
     localStorage.removeItem("eva-player");
-    location.reload();
+    setGameId("");
+    setGame(null);
+    setError("");
+    setShowRules(false);
   }
 
-  if (!gameId) {
-    return (
-      <main className="shell">
-        <section className="hero">
-          <h1>EVA-Kwartet</h1>
+  const rulesButton = <button type="button" onClick={() => setShowRules(true)}>Spelregels</button>;
+  const rulesOverlay = showRules && <RulesDialog onClose={() => setShowRules(false)} />;
 
-          <p>
-            Maak een spel of neem deel
-            met een spelcode.
-          </p>
-
-          <label>
-            Jouw naam
-            <input
-              value={name}
-              onChange={e =>
-                setName(e.target.value)
-              }
-            />
-          </label>
-
-          <button
-            disabled={name.trim().length < 2}
-            onClick={create}
-          >
-            Nieuw spel
-          </button>
-
-          <div className="or">of</div>
-
-          <label>
-            Spelcode
-            <input
-              value={joinCode}
-              onChange={e =>
-                setJoinCode(
-                  e.target.value.toUpperCase()
-                )
-              }
-            />
-          </label>
-
-          <button
-            disabled={
-              !name ||
-              joinCode.length < 6
-            }
-            onClick={join}
-          >
-            Deelnemen
-          </button>
-
-          {error && (
-            <p className="error">
-              {error}
-            </p>
-          )}
-        </section>
-      </main>
-    );
-  }
-
-  if (!game) {
-    return (
-      <main className="shell">
-        <p>Spel laden...</p>
-      </main>
-    );
-  }
-
-  const player = JSON.parse(
-    localStorage.getItem("eva-player")
+  if (!gameId) return (
+    <main className="shell">
+      <section className="hero">
+        <h1>EVA-Kwartet</h1>
+        <p>Maak een spel of neem met een spelcode deel.</p>
+        <label>Jouw naam<input value={name} onChange={e => setName(e.target.value)} /></label>
+        <button disabled={name.trim().length < 2} onClick={create}>Nieuw spel</button>
+        <div className="or">of</div>
+        <label>Spelcode<input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} /></label>
+        <button disabled={name.trim().length < 2 || joinCode.trim().length < 6} onClick={join}>Deelnemen</button>
+        {rulesButton}
+        {error && <p className="error" role="alert">{error}</p>}
+      </section>
+      {rulesOverlay}
+    </main>
   );
 
-  const players = Object.entries(
-    game.players || {}
+  if (!game) return (
+    <main className="shell">
+      <p>Spel laden...</p>
+      <button onClick={leaveGame}>Verlaat spel</button>
+      {rulesButton}
+      {rulesOverlay}
+    </main>
   );
 
-  const myHand =
-    game.players?.[player.uid]?.hand || [];
+  let player = null;
+  try { player = JSON.parse(localStorage.getItem("eva-player") || "null"); }
+  catch { player = null; }
+  const players = Object.entries(game.players || {});
+  const myHandValue = game.players?.[player?.uid]?.hand;
+  const myHand = Array.isArray(myHandValue) ? myHandValue.filter(Boolean) : Object.values(myHandValue || {}).filter(Boolean);
 
-  if (game.meta.status === "waiting") {
-    return (
-      <main className="shell">
-        <section>
-          <h1>Lobby {gameId}</h1>
-
-          <p>
-            Deel deze code of link in
-            Teams.
-          </p>
-
-          <code>{location.href}</code>
-
-          <h2>Spelers</h2>
-
-          <ul>
-            {players.map(([id, p]) => (
-              <li key={id}>
-                {p.name}
-                {p.isHost
-                  ? " (host)"
-                  : ""}
-              </li>
-            ))}
-          </ul>
-
-          {game.meta.hostId ===
-            player.uid && (
-            <button
-              onClick={() =>
-                startGame(gameId)
-              }
-            >
-              Start spel
-            </button>
-          )}
-
-          <button
-            onClick={leaveGame}
-          >
-            Verlaat spel
-          </button>
-
-          <p className="note">
-            Lokale demomodus werkt
-            in één browser. Vul
-            Firebase in voor meerdere
-            apparaten.
-          </p>
-        </section>
-      </main>
-    );
-  }
+  if (game.meta?.status === "waiting") return (
+    <main className="shell">
+      <section>
+        <h1>Lobby {gameId}</h1>
+        <p>Deel deze spelcode met de andere spelers.</p>
+        <code>{gameId}</code>
+        <h2>Spelers</h2>
+        <ul>{players.map(([id, p]) => <li key={id}>{p.name}{p.isHost ? " (host)" : ""}</li>)}</ul>
+        {game.meta.hostId === player?.uid && <button onClick={start}>Start spel</button>}
+        {rulesButton}
+        <button onClick={leaveGame}>Verlaat spel</button>
+        {error && <p className="error" role="alert">{error}</p>}
+        <p className="note">Wacht totdat alle spelers zijn aangesloten.</p>
+      </section>
+      {rulesOverlay}
+    </main>
+  );
 
   return (
     <main className="board">
       <header>
-        <div>
-          <h1>EVA-Kwartet</h1>
-
-          <span>
-            Spel {gameId}
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: "1rem",
-            alignItems: "center"
-          }}
-        >
-          <strong>
-            Beurt {game.state.turnNumber}
-          </strong>
-
-          <button
-            onClick={leaveGame}
-          >
-            Verlaat spel
-          </button>
+        <div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
+        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+          <strong>Beurt {game.state?.turnNumber || 0}</strong>
+          {rulesButton}
+          <button onClick={leaveGame}>Verlaat spel</button>
         </div>
       </header>
-
       <aside>
         <h2>Score</h2>
-
-        {players.map(([id, p]) => (
-          <p
-            key={id}
-            className={
-              game.state
-                .turnPlayerId === id
-                ? "active"
-                : ""
-            }
-          >
-            {p.name} ·{" "}
-            {p.quartets || 0}
-          </p>
-        ))}
+        {players.map(([id, p]) => <p className={game.state?.turnPlayerId === id ? "active" : ""} key={id}>{p.name} · {p.quartets || 0}</p>)}
       </aside>
-
       <section className="play">
-        <h2>Mijn kaarten</h2>
-
+        {game.meta?.status === "finished" ? <h2>Spel afgelopen</h2> : <h2>Mijn kaarten</h2>}
         <div className="cards">
-          {myHand.map(card => (
-            <Card
-              key={card.id}
-              card={card}
-            />
-          ))}
+          {myHand.length ? myHand.map(card => <Card card={card} key={card.id} />) : <p>Geen kaarten ontvangen.</p>}
         </div>
-
-        <section className="action">
+        {game.meta?.status !== "finished" && <section className="action">
           <h2>Vraag een kaart</h2>
-
-          <label>
-            Speler
-
-            <select>
-              {players
-                .filter(
-                  ([id]) =>
-                    id !== player.uid
-                )
-                .map(([id, p]) => (
-                  <option
-                    key={id}
-                    value={id}
-                  >
-                    {p.name}
-                  </option>
-                ))}
-            </select>
-          </label>
-
-          <label>
-            Kaart
-
-            <select>
-              {myHand.map(card => (
-                <option
-                  key={card.id}
-                  value={card.id}
-                >
-                  {card.title}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <button
-            onClick={() =>
-              alert(
-                "Vraag kaart wordt in de volgende stap gekoppeld aan Firebase."
-              )
-            }
-          >
-            Vraag kaart
-          </button>
-        </section>
+          <p className="note">Deze spelactie wordt in de volgende ontwikkelstap gekoppeld aan Firebase.</p>
+          <label>Speler<select defaultValue=""> <option value="" disabled>Kies een speler</option>{players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}</select></label>
+          <label>Kaart<select defaultValue=""><option value="" disabled>Kies een kaart</option>{myHand.map(card => <option key={card.id} value={card.id}>{card.title}</option>)}</select></label>
+          <button disabled>Vraag kaart (nog niet beschikbaar)</button>
+        </section>}
       </section>
+      {rulesOverlay}
     </main>
   );
 }
