@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { createGame, joinGame, startGame, subscribe } from "./gameService";
+import { createGame, joinGame, startGame, subscribe, askCard, allCards } from "./gameService";
 
 const baseUrl = import.meta.env.BASE_URL;
 const placeholder = baseUrl + "assets/cards/placeholders/default-card.svg";
@@ -75,6 +75,9 @@ export default function App() {
   const [game, setGame] = useState(null);
   const [error, setError] = useState("");
   const [showRules, setShowRules] = useState(false);
+  const [targetId, setTargetId] = useState("");
+  const [requestedId, setRequestedId] = useState("");
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!gameId) return;
@@ -100,6 +103,15 @@ export default function App() {
       setError("");
       await startGame(gameId);
     } catch (e) { setError(e.message); }
+  }
+
+  async function requestCard() {
+    try {
+      setError("");
+      setBusy(true);
+      await askCard(gameId, targetId, requestedId);
+    } catch (e) { setError(e.message); }
+    finally { setBusy(false); }
   }
 
   function leaveGame() {
@@ -185,10 +197,25 @@ export default function App() {
         </div>
         {game.meta?.status !== "finished" && <section className="action">
           <h2>Vraag een kaart</h2>
-          <p className="note">Deze spelactie wordt in de volgende ontwikkelstap gekoppeld aan Firebase.</p>
-          <label>Speler<select defaultValue=""> <option value="" disabled>Kies een speler</option>{players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}</select></label>
-          <label>Kaart<select defaultValue=""><option value="" disabled>Kies een kaart</option>{myHand.map(card => <option key={card.id} value={card.id}>{card.title}</option>)}</select></label>
-          <button disabled>Vraag kaart (nog niet beschikbaar)</button>
+          <p>{game.state?.turnPlayerId === player?.uid ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
+          <label>Speler
+            <select value={targetId} onChange={e => setTargetId(e.target.value)}>
+              <option value="">Kies een speler</option>
+              {players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}
+            </select>
+          </label>
+          <label>Kaart
+            <select value={requestedId} onChange={e => setRequestedId(e.target.value)}>
+              <option value="">Kies een kaart</option>
+              {allCards.filter(card => !myHand.some(own => own.id === card.id) && myHand.some(own => own.quartetId === card.quartetId || allCards.find(c => c.id === own.id)?.quartetId === card.quartetId)).map(card => <option key={card.id} value={card.id}>{card.title}</option>)}
+            </select>
+          </label>
+          <button disabled={busy || !targetId || !requestedId || game.state?.turnPlayerId !== player?.uid} onClick={requestCard}>
+            {busy ? "Even wachten..." : "Vraag kaart"}
+          </button>
+          {error && <p className="error" role="alert">{error}</p>}
+          <h3>Spelverloop</h3>
+          <ul>{(Array.isArray(game.state?.log) ? game.state.log : Object.values(game.state?.log || {})).slice(-5).reverse().map((item, index) => <li key={index}>{item}</li>)}</ul>
         </section>}
       </section>
       {rulesOverlay}
