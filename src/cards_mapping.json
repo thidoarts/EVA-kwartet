@@ -1,0 +1,418 @@
+[
+  {
+    "kwartet": "Sociaal veilige werkomgeving",
+    "nummer": 1,
+    "kaart": "Rol van de omstander",
+    "afbeelding": "/cards/kaart_01.png",
+    "bestand": "kaart_01.png",
+    "pdfPagina": 2
+  },
+  {
+    "kwartet": "Sociaal veilige werkomgeving",
+    "nummer": 2,
+    "kaart": "Inclusiviteit & diversiteit",
+    "afbeelding": "/cards/kaart_02.png",
+    "bestand": "kaart_02.png",
+    "pdfPagina": 3
+  },
+  {
+    "kwartet": "Sociaal veilige werkomgeving",
+    "nummer": 3,
+    "kaart": "Psychologische veiligheid",
+    "afbeelding": "/cards/kaart_03.png",
+    "bestand": "kaart_03.png",
+    "pdfPagina": 4
+  },
+  {
+    "kwartet": "Sociaal veilige werkomgeving",
+    "nummer": 4,
+    "kaart": "Ongewenst gedrag melden",
+    "afbeelding": "/cards/kaart_04.png",
+    "bestand": "kaart_04.png",
+    "pdfPagina": 5
+  },
+  {
+    "kwartet": "Integrale beveiliging",
+    "nummer": 1,
+    "kaart": "Cybersecurity",
+    "afbeelding": "/cards/kaart_05.png",
+    "bestand": "kaart_05.png",
+    "pdfPagina": 6
+  },
+  {
+    "kwartet": "Integrale beveiliging",
+    "nummer": 2,
+    "kaart": "Fysieke beveiliging",
+    "afbeelding": "/cards/kaart_06.png",
+    "bestand": "kaart_06.png",
+    "pdfPagina": 7
+  },
+  {
+    "kwartet": "Integrale beveiliging",
+    "nummer": 3,
+    "kaart": "Privacy (AVG)",
+    "afbeelding": "/cards/kaart_07.png",
+    "bestand": "kaart_07.png",
+    "pdfPagina": 8
+  },
+  {
+    "kwartet": "Integrale beveiliging",
+    "nummer": 4,
+    "kaart": "Social engineering",
+    "afbeelding": "/cards/kaart_08.png",
+    "bestand": "kaart_08.png",
+    "pdfPagina": 9
+  },
+  {
+    "kwartet": "Werken volgens afspraken",
+    "nummer": 1,
+    "kaart": "Gedragsregels",
+    "afbeelding": "/cards/kaart_09.png",
+    "bestand": "kaart_09.png",
+    "pdfPagina": 10
+  },
+  {
+    "kwartet": "Werken volgens afspraken",
+    "nummer": 2,
+    "kaart": "Veiligheidshuisregels",
+    "afbeelding": "/cards/kaart_10.png",
+    "bestand": "kaart_10.png",
+    "pdfPagina": 11
+  },
+  {
+    "kwartet": "Werken volgens afspraken",
+    "nummer": 3,
+    "kaart": "Meldprocedures (MIR)",
+    "afbeelding": "/cards/kaart_11.png",
+    "bestand": "kaart_11.png",
+    "pdfPagina": 12
+  },
+  {
+    "kwartet": "Werken volgens afspraken",
+    "nummer": 4,
+    "kaart": "KIViP",
+    "afbeelding": "/cards/kaart_12.png",
+    "bestand": "kaart_12.png",
+    "pdfPagina": 13
+  },
+  {
+    "kwartet": "Veiligheid bij RWS",
+    "nummer": 1,
+    "kaart": "Veiligheid",
+    "afbeelding": "/cards/kaart_13.png",
+    "bestand": "kaart_13.png",
+    "pdfPagina": 14
+  },
+  {
+    "kwartet": "Veiligheid bij RWS",
+    "nummer": 2,
+    "kaart": "Leren van fouten",
+    "afbeelding": "/cards/kaart_14.png",
+    "bestand": "kaart_14.png",
+    "pdfPagina": 15
+  },
+  {
+    "kwartet": "Veiligheid bij RWS",
+    "nummer": 3,
+    "kaart": "Veiligheidscampagne EVA",
+    "afbeelding": "/cards/kaart_15.png",
+    "bestand": "kaart_15.png",
+    "pdfPagina": 16
+  },
+  {
+    "kwartet": "Veiligheid bij RWS",
+    "nummer": 4,
+    "kaart": "Bedrijfscultuur",
+    "afbeelding": "/cards/kaart_16.png",
+    "bestand": "kaart_16.png",
+    "pdfPagina": 17
+  },
+  {
+    "kwartet": "Houding & gedrag",
+    "nummer": 1,
+    "kaart": "Aanspreken",
+    "afbeelding": "/cards/kaart_17.png",
+    "bestand": "kaart_17.png",
+    "pdfPagina": 18
+  },
+  {
+    "kwartet": "Houding & gedrag",
+    "nummer": 2,
+    "kaart": "Voorbeeldgedrag",
+    "afbeelding": "/cards/kaart_18.png",
+    "bestand": "kaart_18.png",
+    "pdfPagina": 19
+  },
+  {
+    "kwartet": "Houding & gedrag",
+    "nummer": 3,
+    "kaart": "Gebruik van PBM’s",
+    "afbeelding": "/cards/kaart_19.png",
+    "bestand": "kaart_19.png",
+    "pdfPagina": 20
+  },
+  {
+    "kwartet": "Houding & gedrag",
+    "nummer": 4,
+    "kaart": "Meldingsbereidheid",
+    "afbeelding": "/cards/kaart_20.png",
+    "bestand": "kaart_20.png",
+    "pdfPagina": 21
+  },
+  {
+    "kwartet": "Arbeidsveiligheid & verantwoordelijkheid",
+    "nummer": 1,
+    "kaart": "Eigen werkplek",
+    "afbeelding": "/cards/kaart_21.png",
+    "bestand": "kaart_21.png",
+    "pdfPagina": 22
+  },
+  {
+    "kwartet": "Arbeidsveiligheid & verantwoordelijkheid",
+    "nummer": 2,
+    "kaart": "(On)veiligheid herkennen",
+    "afbeelding": "/cards/kaart_22.png",
+    "bestand": "kaart_22.png",
+    "pdfPagina": 23
+  },
+  {
+    "kwartet": "Arbeidsveiligheid & verantwoordelijkheid",
+    "nummer": 3,
+    "kaart": "LMRA",
+    "afbeelding": "/cards/kaart_23.png",
+    "bestand": "kaart_23.png",
+    "pdfPagina": 24
+  },
+  {
+    "kwartet": "Arbeidsveiligheid & verantwoordelijkheid",
+    "nummer": 4,
+    "kaart": "RI&E",
+    "afbeelding": "/cards/kaart_24.png",
+    "bestand": "kaart_24.png",
+    "pdfPagina": 25
+  },
+  {
+    "kwartet": "Persoonlijke veiligheid",
+    "nummer": 1,
+    "kaart": "Gehoorbescherming",
+    "afbeelding": "/cards/kaart_25.png",
+    "bestand": "kaart_25.png",
+    "pdfPagina": 26
+  },
+  {
+    "kwartet": "Persoonlijke veiligheid",
+    "nummer": 2,
+    "kaart": "Temperatuur",
+    "afbeelding": "/cards/kaart_26.png",
+    "bestand": "kaart_26.png",
+    "pdfPagina": 27
+  },
+  {
+    "kwartet": "Persoonlijke veiligheid",
+    "nummer": 3,
+    "kaart": "Agressie & nazorg",
+    "afbeelding": "/cards/kaart_27.png",
+    "bestand": "kaart_27.png",
+    "pdfPagina": 28
+  },
+  {
+    "kwartet": "Persoonlijke veiligheid",
+    "nummer": 4,
+    "kaart": "Vitaliteit",
+    "afbeelding": "/cards/kaart_28.png",
+    "bestand": "kaart_28.png",
+    "pdfPagina": 29
+  },
+  {
+    "kwartet": "Vitaliteit",
+    "nummer": 1,
+    "kaart": "Bewegingsarmoede",
+    "afbeelding": "/cards/kaart_29.png",
+    "bestand": "kaart_29.png",
+    "pdfPagina": 30
+  },
+  {
+    "kwartet": "Vitaliteit",
+    "nummer": 2,
+    "kaart": "Beeldschermwerk",
+    "afbeelding": "/cards/kaart_30.png",
+    "bestand": "kaart_30.png",
+    "pdfPagina": 31
+  },
+  {
+    "kwartet": "Vitaliteit",
+    "nummer": 3,
+    "kaart": "Psychosociale Arbeidsbelasting (PSA)",
+    "afbeelding": "/cards/kaart_31.png",
+    "bestand": "kaart_31.png",
+    "pdfPagina": 32
+  },
+  {
+    "kwartet": "Vitaliteit",
+    "nummer": 4,
+    "kaart": "Werkdruk",
+    "afbeelding": "/cards/kaart_32.png",
+    "bestand": "kaart_32.png",
+    "pdfPagina": 33
+  },
+  {
+    "kwartet": "Incidentmanagement",
+    "nummer": 1,
+    "kaart": "REVI",
+    "afbeelding": "/cards/kaart_33.png",
+    "bestand": "kaart_33.png",
+    "pdfPagina": 34
+  },
+  {
+    "kwartet": "Incidentmanagement",
+    "nummer": 2,
+    "kaart": "Samenwerking bergers",
+    "afbeelding": "/cards/kaart_34.png",
+    "bestand": "kaart_34.png",
+    "pdfPagina": 35
+  },
+  {
+    "kwartet": "Incidentmanagement",
+    "nummer": 3,
+    "kaart": "Afhandeling incident",
+    "afbeelding": "/cards/kaart_35.png",
+    "bestand": "kaart_35.png",
+    "pdfPagina": 36
+  },
+  {
+    "kwartet": "Incidentmanagement",
+    "nummer": 4,
+    "kaart": "Communicatie",
+    "afbeelding": "/cards/kaart_36.png",
+    "bestand": "kaart_36.png",
+    "pdfPagina": 37
+  },
+  {
+    "kwartet": "Werk in uitvoering",
+    "nummer": 1,
+    "kaart": "Wegafzettingen",
+    "afbeelding": "/cards/kaart_37.png",
+    "bestand": "kaart_37.png",
+    "pdfPagina": 38
+  },
+  {
+    "kwartet": "Werk in uitvoering",
+    "nummer": 2,
+    "kaart": "Planning",
+    "afbeelding": "/cards/kaart_38.png",
+    "bestand": "kaart_38.png",
+    "pdfPagina": 39
+  },
+  {
+    "kwartet": "Werk in uitvoering",
+    "nummer": 3,
+    "kaart": "Samenwerking buiten",
+    "afbeelding": "/cards/kaart_39.png",
+    "bestand": "kaart_39.png",
+    "pdfPagina": 40
+  },
+  {
+    "kwartet": "Werk in uitvoering",
+    "nummer": 4,
+    "kaart": "Risico’s",
+    "afbeelding": "/cards/kaart_40.png",
+    "bestand": "kaart_40.png",
+    "pdfPagina": 41
+  },
+  {
+    "kwartet": "Veiligheid bedienproces",
+    "nummer": 1,
+    "kaart": "Afleiding & focus",
+    "afbeelding": "/cards/kaart_41.png",
+    "bestand": "kaart_41.png",
+    "pdfPagina": 42
+  },
+  {
+    "kwartet": "Veiligheid bedienproces",
+    "nummer": 2,
+    "kaart": "Bedienprocedures",
+    "afbeelding": "/cards/kaart_42.png",
+    "bestand": "kaart_42.png",
+    "pdfPagina": 43
+  },
+  {
+    "kwartet": "Veiligheid bedienproces",
+    "nummer": 3,
+    "kaart": "Samenlooprisico’s",
+    "afbeelding": "/cards/kaart_43.png",
+    "bestand": "kaart_43.png",
+    "pdfPagina": 44
+  },
+  {
+    "kwartet": "Veiligheid bedienproces",
+    "nummer": 4,
+    "kaart": "Overdracht dienstwissel",
+    "afbeelding": "/cards/kaart_44.png",
+    "bestand": "kaart_44.png",
+    "pdfPagina": 45
+  },
+  {
+    "kwartet": "Veiligheid in projecten",
+    "nummer": 1,
+    "kaart": "Taken bevoegdheden en verantwoordelijkheden (TBV)",
+    "afbeelding": "/cards/kaart_45.png",
+    "bestand": "kaart_45.png",
+    "pdfPagina": 46
+  },
+  {
+    "kwartet": "Veiligheid in projecten",
+    "nummer": 2,
+    "kaart": "Sleutelmomenten",
+    "afbeelding": "/cards/kaart_46.png",
+    "bestand": "kaart_46.png",
+    "pdfPagina": 47
+  },
+  {
+    "kwartet": "Veiligheid in projecten",
+    "nummer": 3,
+    "kaart": "Ontplofbare oorlogsresten",
+    "afbeelding": "/cards/kaart_47.png",
+    "bestand": "kaart_47.png",
+    "pdfPagina": 48
+  },
+  {
+    "kwartet": "Veiligheid in projecten",
+    "nummer": 4,
+    "kaart": "Uitvoering",
+    "afbeelding": "/cards/kaart_48.png",
+    "bestand": "kaart_48.png",
+    "pdfPagina": 49
+  },
+  {
+    "kwartet": "Veiligheid in de ontwerpfase",
+    "nummer": 1,
+    "kaart": "BTO-keuzes",
+    "afbeelding": "/cards/kaart_49.png",
+    "bestand": "kaart_49.png",
+    "pdfPagina": 50
+  },
+  {
+    "kwartet": "Veiligheid in de ontwerpfase",
+    "nummer": 2,
+    "kaart": "Veilig onderhouden",
+    "afbeelding": "/cards/kaart_50.png",
+    "bestand": "kaart_50.png",
+    "pdfPagina": 51
+  },
+  {
+    "kwartet": "Veiligheid in de ontwerpfase",
+    "nummer": 3,
+    "kaart": "Veilig gebruiken",
+    "afbeelding": "/cards/kaart_51.png",
+    "bestand": "kaart_51.png",
+    "pdfPagina": 52
+  },
+  {
+    "kwartet": "Veiligheid in de ontwerpfase",
+    "nummer": 4,
+    "kaart": "Vervanging of renovatie",
+    "afbeelding": "/cards/kaart_52.png",
+    "bestand": "kaart_52.png",
+    "pdfPagina": 53
+  }
+]
