@@ -5,9 +5,9 @@ import cards from "./data/cards.json";
 const localKey = "eva-local-games";
 const now = () => Date.now();
 const code = () => Math.random().toString(36).slice(2, 8).toUpperCase();
-const allCards = cards.quartets.flatMap(q => q.cards.map(c => ({ ...c, quartetId: q.id })));
+export const allCards = cards.quartets.flatMap(q => q.cards.map(c => ({ ...c, quartetId: q.id })));
 const cardById = Object.fromEntries(allCards.map(c => [c.id, c]));
-const toHand = value => Array.isArray(value) ? value.filter(Boolean) : Object.values(value || {}).filter(Boolean);
+const toList = value => Array.isArray(value) ? value.filter(Boolean) : Object.values(value || {}).filter(Boolean);
 const readLocal = () => JSON.parse(localStorage.getItem(localKey) || "{}");
 function writeLocal(value) {
   localStorage.setItem(localKey, JSON.stringify(value));
@@ -28,9 +28,13 @@ function currentPlayer(gameId) {
 }
 async function changeGame(id, updater) {
   if (configured) {
+    // Eerst lezen: voorkomt dat een initiële null bij runTransaction
+    // ten onrechte wordt uitgelegd als een niet-bestaand spel.
+    const existing = await get(ref(db, `games/${id}`));
+    if (!existing.exists()) throw Error("Spel niet gevonden.");
     let reason = "De spelactie kon niet worden uitgevoerd.";
     const result = await runTransaction(ref(db, `games/${id}`), game => {
-      if (!game) { reason = "Spel niet gevonden."; return; }
+      if (!game) return; // Firebase kan vóór de eerste serverwaarde null aanbieden.
       try { return updater(game); }
       catch (error) { reason = error.message; return; }
     }, { applyLocally: false });
@@ -64,12 +68,19 @@ export async function joinGame(value, name) {
   if (name.trim().length < 2) throw Error("Vul een naam van minimaal 2 tekens in.");
   const user = await ensureAuth();
   const uid = user?.uid || crypto.randomUUID();
-  await changeGame(id, game => {
-    if (game.meta.status !== "waiting") throw Error("Dit spel is al begonnen.");
-    game.players ||= {};
-    game.players[uid] = { name: name.trim(), joinedAt: now(), isHost: false, quartets: 0, hand: [] };
-    return game;
-  });
+  const newPlayer = { name: name.trim(), joinedAt: now(), isHost: false, quartets: 0, hand: [] };
+  if (configured) {
+    const snap = await get(ref(db, `games/${id}`));
+    if (!snap.exists()) throw Error("Spel niet gevonden. Controleer de spelcode.");
+    if (snap.val().meta?.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    await set(ref(db, `games/${id}/players/${uid}`), newPlayer);
+  } else {
+    const games = readLocal();
+    if (!games[id]) throw Error("Spel niet gevonden in deze browser.");
+    if (games[id].meta.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    games[id].players[uid] = newPlayer;
+    writeLocal(games);
+  }
   localStorage.setItem("eva-player", JSON.stringify({ uid, name: name.trim(), gameId: id }));
   return id;
 }
@@ -89,10 +100,7 @@ export async function startGame(id) {
     if (ids.length < 2) throw Error("Er zijn minimaal twee spelers nodig.");
     const deck = shuffle(allCards);
     ids.forEach(uid => { game.players[uid].hand = []; });
-    // Met het huidige proefdek van 4 kaarten krijgt iedere speler 2 kaarten.
-    // Zodra er minstens 8 thema's zijn, krijgt bij 2 spelers ieder 6 kaarten.
-    const dealCount = ids.length === 2 && deck.length >= 12 ? 6 : null;
-    const dealTotal = dealCount ? dealCount * 2 : deck.length;
+    const dealTotal = ids.length === 2 && deck.length >= 12 ? 12 : deck.length;
     deck.slice(0, dealTotal).forEach((card, index) => {
       game.players[ids[index % ids.length]].hand.push(card);
     });
@@ -109,15 +117,15 @@ export async function askCard(id, targetId, requestedCardId) {
     if (game.meta.status !== "playing") throw Error("Het spel is niet actief.");
     if (game.state.turnPlayerId !== player.uid) throw Error("Je bent niet aan de beurt.");
     if (!game.players?.[player.uid] || !game.players?.[targetId] || player.uid === targetId) throw Error("Kies een andere speler.");
-    const ownHand = toHand(game.players[player.uid].hand);
-    const targetHand = toHand(game.players[targetId].hand);
+    const ownHand = toList(game.players[player.uid].hand);
+    const targetHand = toList(game.players[targetId].hand);
     if (ownHand.some(c => c.id === requestedCardId)) throw Error("Deze kaart heb je al.");
     if (!ownHand.some(c => (c.quartetId || cardById[c.id]?.quartetId) === card.quartetId)) {
       throw Error("Je mag alleen vragen uit een kwartet waarvan je zelf een kaart hebt.");
     }
     const found = targetHand.findIndex(c => c.id === requestedCardId);
     const targetName = game.players[targetId].name;
-    const log = toHand(game.state.log);
+    const log = toList(game.state.log);
     if (found >= 0) {
       const [transferred] = targetHand.splice(found, 1);
       ownHand.push(transferred);
@@ -126,7 +134,7 @@ export async function askCard(id, targetId, requestedCardId) {
       log.push(`${player.name} kreeg ${card.title} van ${targetName} en mag opnieuw vragen.`);
     } else {
       if (Object.keys(game.players).length === 2) {
-        const pile = toHand(game.state.drawPile);
+        const pile = toList(game.state.drawPile);
         if (pile.length) ownHand.push(pile.shift());
         game.players[player.uid].hand = ownHand;
         game.state.drawPile = pile;
@@ -139,4 +147,3 @@ export async function askCard(id, targetId, requestedCardId) {
     return game;
   });
 }
-export { allCards };
