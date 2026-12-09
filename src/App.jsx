@@ -1,224 +1,110 @@
 import React, { useEffect, useState } from "react";
-import { createGame, joinGame, startGame, subscribe, askCard, allCards } from "./gameService";
+import cards from "./data/cards.json";
+import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, allCards } from "./gameService";
 
-const baseUrl = import.meta.env.BASE_URL;
-const placeholder = baseUrl + "assets/cards/placeholders/default-card.svg";
-
+const base = import.meta.env.BASE_URL;
+const placeholder = base + "assets/cards/placeholders/default-card.svg";
+const list = value => Array.isArray(value) ? value.filter(Boolean) : Object.values(value || {}).filter(Boolean);
 const rules = [
-  { title: "1. Kies de thema's", text: "Kies minimaal 8 thema's. Wil je specialistische thema's gebruiken, combineer dan kaarten uit het basisdek met het aanvullende dek." },
-  { title: "2. Schud en deel", text: "Schud de gekozen kaarten en verdeel ze over de spelers. Een verschil van één kaart is toegestaan. Bij 2 spelers krijgt ieder 6 kaarten en gaat de rest op een trekstapel." },
-  { title: "3. Vraag een kaart", text: "Vraag aan een willekeurige medespeler één specifieke kaart. Dit mag alleen als je zelf al minstens één kaart uit dat kwartet hebt." },
-  { title: "4. Kaart gekregen?", text: "De andere speler geeft de gevraagde kaart. Je mag opnieuw vragen. Lees het feitje op de kaart voor als dat nog niet is gedaan." },
-  { title: "5. Kaart niet gekregen?", text: "Je beurt eindigt en de aangesproken speler is aan de beurt. Bij 2 spelers trek je daarnaast een kaart van de trekstapel, zolang die niet leeg is." },
-  { title: "6. Kwartet leggen", text: "Heb je alle 4 kaarten van een thema, zeg dan 'Kwartet!' en leg de set open op tafel." },
-  { title: "7. Bespreek de stelling", text: "Bespreek samen de stelling van een van de kaarten. Verbind het gesprek waar mogelijk aan recente werksituaties. Pas daarna telt het kwartet mee." },
-  { title: "8. Einde van het spel", text: "Degene die aan het einde de meeste kwartetten heeft verzameld, wint." }
+  ["Kiezen", "Kies minimaal 8 thema's om mee te spelen."],
+  ["Delen", "Schud en verdeel de kaarten. Bij twee spelers krijgt ieder 6 kaarten en komt de rest op de trekstapel."],
+  ["Vragen", "Vraag een specifieke kaart aan een medespeler. Je moet zelf een kaart uit hetzelfde kwartet hebben."],
+  ["Beurt houden", "Heeft de ander de kaart? Dan krijg je die en mag je opnieuw vragen. Lees het feitje voor."],
+  ["Beurt doorgeven", "Heeft de ander de kaart niet? Dan is die speler aan de beurt. Met twee spelers trek je ook een kaart."],
+  ["Kwartet leggen", "Vier kaarten van hetzelfde thema vormen een kwartet."],
+  ["Bespreken", "Bespreek de stelling met elkaar. Bevestig daarna het kwartet om een punt te krijgen."],
+  ["Einde", "De speler met de meeste kwartetten wint."]
 ];
-
 function Card({ card }) {
-  const imagePath = baseUrl + (card.image?.src || "");
-  const [src, setSrc] = useState(imagePath);
-  useEffect(() => setSrc(imagePath), [imagePath]);
-  return (
-    <article className="card">
-      <img src={src} alt={card.image?.alt || card.title} onError={() => {
-        if (src !== placeholder) setSrc(placeholder);
-      }} />
-      <h3>{card.title}</h3>
-      <p>{card.fact}</p>
-    </article>
-  );
+  const path = base + (card.image?.src || "");
+  const [src, setSrc] = useState(path);
+  useEffect(() => setSrc(path), [path]);
+  return <article className="card"><img src={src} alt={card.image?.alt || card.title} onError={() => { if (src !== placeholder) setSrc(placeholder); }} /><h3>{card.title}</h3><p>{card.fact}</p></article>;
 }
-
-function RulesDialog({ onClose }) {
+function Rules({ close }) {
   useEffect(() => {
-    function onKeyDown(event) {
-      if (event.key === "Escape") onClose();
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
-
-  return (
-    <div role="presentation" onMouseDown={event => {
-      if (event.target === event.currentTarget) onClose();
-    }} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.65)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <section role="dialog" aria-modal="true" aria-labelledby="rules-title" style={{ background: "white", color: "#17212b", borderRadius: 12, padding: 24, maxWidth: 680, width: "100%", maxHeight: "85vh", overflowY: "auto", boxSizing: "border-box" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-          <h2 id="rules-title">Spelregels EVA-Kwartet</h2>
-          <button type="button" onClick={onClose} aria-label="Sluit spelregels">Sluiten</button>
-        </div>
-        <p>Doel: verzamel zoveel mogelijk kwartetten van vier bij elkaar horende veiligheidskaarten.</p>
-        {rules.map(rule => (
-          <section key={rule.title} style={{ marginBottom: 16 }}>
-            <h3 style={{ marginBottom: 4 }}>{rule.title}</h3>
-            <p style={{ marginTop: 0 }}>{rule.text}</p>
-          </section>
-        ))}
-        <p style={{ fontSize: 13, opacity: 0.8 }}>Bron: RWS EVA Kaartspel, Kwartet spelregels DEF. Let op: niet alle spelregels zijn al geautomatiseerd in deze prototypeversie.</p>
-        <button type="button" onClick={onClose}>Terug naar het spel</button>
-      </section>
-    </div>
-  );
+    const key = e => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [close]);
+  return <div style={{ position: "fixed", inset: 0, background: "#000a", zIndex: 100, display: "grid", placeItems: "center", padding: 16 }}>
+    <section role="dialog" aria-modal="true" aria-label="Spelregels" style={{ background: "white", color: "#222", borderRadius: 12, padding: 24, maxHeight: "85vh", overflow: "auto", width: "min(650px, 100%)" }}>
+      <h2>Spelregels EVA-Kwartet</h2>
+      <p>Verzamel zoveel mogelijk sets van vier bij elkaar horende veiligheidskaarten.</p>
+      <ol>{rules.map(([title, text]) => <li key={title}><strong>{title}:</strong> {text}</li>)}</ol>
+      <p className="note">Bron: RWS EVA-Kaartspel, officiële kwartetspelregels. De thema's in deze versie zijn nog testinhoud.</p>
+      <button onClick={close}>Sluiten</button>
+    </section>
+  </div>;
 }
-
 export default function App() {
-  const [name, setName] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("eva-player") || "null")?.name || ""; }
-    catch { return ""; }
-  });
+  const saved = (() => { try { return JSON.parse(localStorage.getItem("eva-player") || "null"); } catch { return null; } })();
+  const [name, setName] = useState(saved?.name || "");
   const [joinCode, setJoinCode] = useState("");
-  const [gameId, setGameId] = useState(() => {
-    try { return JSON.parse(localStorage.getItem("eva-player") || "null")?.gameId || ""; }
-    catch { return ""; }
-  });
+  const [gameId, setGameId] = useState(saved?.gameId || "");
   const [game, setGame] = useState(null);
   const [error, setError] = useState("");
-  const [showRules, setShowRules] = useState(false);
-  const [targetId, setTargetId] = useState("");
-  const [requestedId, setRequestedId] = useState("");
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [target, setTarget] = useState("");
+  const [cardId, setCardId] = useState("");
   const [busy, setBusy] = useState(false);
-
   useEffect(() => {
     if (!gameId) return;
-    return subscribe(gameId, setGame);
+    return subscribe(gameId, setGame, e => setError(e.message));
   }, [gameId]);
-
-  async function create() {
-    try {
-      setError("");
-      setGameId(await createGame(name.trim()));
-    } catch (e) { setError(e.message); }
-  }
-
-  async function join() {
-    try {
-      setError("");
-      setGameId(await joinGame(joinCode.trim(), name.trim()));
-    } catch (e) { setError(e.message); }
-  }
-
-  async function start() {
-    try {
-      setError("");
-      await startGame(gameId);
-    } catch (e) { setError(e.message); }
-  }
-
-  async function requestCard() {
-    try {
-      setError("");
-      setBusy(true);
-      await askCard(gameId, targetId, requestedId);
-    } catch (e) { setError(e.message); }
+  async function perform(action) {
+    try { setBusy(true); setError(""); await action(); }
+    catch (e) { setError(e.message || String(e)); }
     finally { setBusy(false); }
   }
-
-  function leaveGame() {
+  function leave() {
     localStorage.removeItem("eva-player");
-    setGameId("");
-    setGame(null);
-    setError("");
-    setShowRules(false);
+    setGameId(""); setGame(null); setError(""); setRulesOpen(false);
   }
-
-  const rulesButton = <button type="button" onClick={() => setShowRules(true)}>Spelregels</button>;
-  const rulesOverlay = showRules && <RulesDialog onClose={() => setShowRules(false)} />;
-
-  if (!gameId) return (
-    <main className="shell">
-      <section className="hero">
-        <h1>EVA-Kwartet</h1>
-        <p>Maak een spel of neem met een spelcode deel.</p>
-        <label>Jouw naam<input value={name} onChange={e => setName(e.target.value)} /></label>
-        <button disabled={name.trim().length < 2} onClick={create}>Nieuw spel</button>
-        <div className="or">of</div>
-        <label>Spelcode<input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} /></label>
-        <button disabled={name.trim().length < 2 || joinCode.trim().length < 6} onClick={join}>Deelnemen</button>
-        {rulesButton}
-        {error && <p className="error" role="alert">{error}</p>}
-      </section>
-      {rulesOverlay}
-    </main>
-  );
-
-  if (!game) return (
-    <main className="shell">
-      <p>Spel laden...</p>
-      <button onClick={leaveGame}>Verlaat spel</button>
-      {rulesButton}
-      {rulesOverlay}
-    </main>
-  );
-
-  let player = null;
-  try { player = JSON.parse(localStorage.getItem("eva-player") || "null"); }
-  catch { player = null; }
+  const controls = <><button type="button" onClick={() => setRulesOpen(true)}>Spelregels</button>{gameId && <button type="button" onClick={leave}>Verlaat spel</button>}</>;
+  const overlay = rulesOpen && <Rules close={() => setRulesOpen(false)} />;
+  const warning = error && <p role="alert" className="error">{error}</p>;
+  if (!gameId) return <main className="shell"><section className="hero">
+    <h1>EVA-Kwartet</h1><p>Maak een spel of neem met een spelcode deel.</p>
+    <label>Jouw naam<input value={name} onChange={e => setName(e.target.value)} /></label>
+    <button disabled={busy || name.trim().length < 2} onClick={() => perform(async () => setGameId(await createGame(name)))}>Nieuw spel</button>
+    <div className="or">of</div>
+    <label>Spelcode<input value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} /></label>
+    <button disabled={busy || name.trim().length < 2 || joinCode.trim().length !== 6} onClick={() => perform(async () => setGameId(await joinGame(joinCode, name)))}>Deelnemen</button>
+    {controls}{warning}</section>{overlay}</main>;
+  if (!game) return <main className="shell"><p>Spel laden...</p>{controls}{warning}{overlay}</main>;
+  const player = saved;
   const players = Object.entries(game.players || {});
-  const myHandValue = game.players?.[player?.uid]?.hand;
-  const myHand = Array.isArray(myHandValue) ? myHandValue.filter(Boolean) : Object.values(myHandValue || {}).filter(Boolean);
-
-  if (game.meta?.status === "waiting") return (
-    <main className="shell">
-      <section>
-        <h1>Lobby {gameId}</h1>
-        <p>Deel deze spelcode met de andere spelers.</p>
-        <code>{gameId}</code>
-        <h2>Spelers</h2>
-        <ul>{players.map(([id, p]) => <li key={id}>{p.name}{p.isHost ? " (host)" : ""}</li>)}</ul>
-        {game.meta.hostId === player?.uid && <button onClick={start}>Start spel</button>}
-        {rulesButton}
-        <button onClick={leaveGame}>Verlaat spel</button>
-        {error && <p className="error" role="alert">{error}</p>}
-        <p className="note">Wacht totdat alle spelers zijn aangesloten.</p>
-      </section>
-      {rulesOverlay}
-    </main>
-  );
-
-  return (
-    <main className="board">
-      <header>
-        <div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
-        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-          <strong>Beurt {game.state?.turnNumber || 0}</strong>
-          {rulesButton}
-          <button onClick={leaveGame}>Verlaat spel</button>
-        </div>
-      </header>
-      <aside>
-        <h2>Score</h2>
-        {players.map(([id, p]) => <p className={game.state?.turnPlayerId === id ? "active" : ""} key={id}>{p.name} · {p.quartets || 0}</p>)}
-      </aside>
-      <section className="play">
-        {game.meta?.status === "finished" ? <h2>Spel afgelopen</h2> : <h2>Mijn kaarten</h2>}
-        <div className="cards">
-          {myHand.length ? myHand.map(card => <Card card={card} key={card.id} />) : <p>Geen kaarten ontvangen.</p>}
-        </div>
-        {game.meta?.status !== "finished" && <section className="action">
-          <h2>Vraag een kaart</h2>
-          <p>{game.state?.turnPlayerId === player?.uid ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
-          <label>Speler
-            <select value={targetId} onChange={e => setTargetId(e.target.value)}>
-              <option value="">Kies een speler</option>
-              {players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}
-            </select>
-          </label>
-          <label>Kaart
-            <select value={requestedId} onChange={e => setRequestedId(e.target.value)}>
-              <option value="">Kies een kaart</option>
-              {allCards.filter(card => !myHand.some(own => own.id === card.id) && myHand.some(own => own.quartetId === card.quartetId || allCards.find(c => c.id === own.id)?.quartetId === card.quartetId)).map(card => <option key={card.id} value={card.id}>{card.title}</option>)}
-            </select>
-          </label>
-          <button disabled={busy || !targetId || !requestedId || game.state?.turnPlayerId !== player?.uid} onClick={requestCard}>
-            {busy ? "Even wachten..." : "Vraag kaart"}
-          </button>
-          {error && <p className="error" role="alert">{error}</p>}
-          <h3>Spelverloop</h3>
-          <ul>{(Array.isArray(game.state?.log) ? game.state.log : Object.values(game.state?.log || {})).slice(-5).reverse().map((item, index) => <li key={index}>{item}</li>)}</ul>
-        </section>}
-      </section>
-      {rulesOverlay}
-    </main>
-  );
+  const me = game.players?.[player?.uid];
+  const hand = list(me?.hand);
+  const pending = Object.entries(me?.pendingQuartets || {});
+  const canAsk = game.meta?.status === "playing" && game.state?.turnPlayerId === player?.uid && pending.length === 0;
+  const available = allCards.filter(c => !hand.some(h => h.id === c.id) && hand.some(h => (h.quartetId || allCards.find(x => x.id === h.id)?.quartetId) === c.quartetId));
+  if (game.meta?.status === "waiting") return <main className="shell"><section>
+    <h1>Lobby {gameId}</h1><p>Deel deze spelcode met de andere spelers.</p><code>{gameId}</code>
+    <h2>Spelers</h2><ul>{players.map(([id, p]) => <li key={id}>{p.name}{p.isHost ? " (host)" : ""}</li>)}</ul>
+    {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
+    {controls}{warning}</section>{overlay}</main>;
+  const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
+  return <main className="board"><header><div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}><strong>Beurt {game.state?.turnNumber || 1}</strong>{controls}</div></header>
+    <aside><h2>Score</h2>{players.map(([id, p]) => <p key={id} className={game.state?.turnPlayerId === id ? "active" : ""}>{p.name}: {p.quartets || 0} kwartet(ten)</p>)}</aside>
+    <section className="play">
+      {game.meta?.status === "finished" && <section><h2>Spel afgelopen</h2><p>Winnaar(s): {players.filter(([, p]) => (p.quartets || 0) === winnerScore).map(([, p]) => p.name).join(", ")}</p></section>}
+      {pending.length > 0 && <section className="action" style={{ border: "2px solid #0b7", padding: 16, marginBottom: 20 }}>
+        <h2>Kwartet!</h2><p>Je hebt vier kaarten van hetzelfde thema. Bespreek eerst de stelling met de andere spelers.</p>
+        {pending.map(([qid, q]) => <div key={qid}><h3>{q.name}</h3><p><strong>Stelling:</strong> {q.statement}</p>
+          <button disabled={busy} onClick={() => perform(() => confirmQuartet(gameId, qid))}>Stelling besproken, kwartet bevestigen</button></div>)}
+      </section>}
+      <h2>Mijn kaarten ({hand.length})</h2><div className="cards">{hand.length ? hand.map(c => <Card key={c.id} card={c} />) : <p>Geen kaarten in je hand.</p>}</div>
+      <h2>Mijn verzamelde kwartetten</h2><ul>{Object.values(me?.completed || {}).length ? Object.values(me.completed).map((q, i) => <li key={i}>{q.name}</li>) : <li>Nog geen kwartetten.</li>}</ul>
+      {game.meta?.status === "playing" && <section className="action"><h2>Vraag een kaart</h2>
+        <p>{pending.length ? "Bevestig eerst je kwartet." : canAsk ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
+        <label>Speler<select value={target} onChange={e => setTarget(e.target.value)}><option value="">Kies een speler</option>{players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}</select></label>
+        <label>Kaart<select value={cardId} onChange={e => setCardId(e.target.value)}><option value="">Kies een kaart</option>{available.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select></label>
+        <button disabled={busy || !canAsk || !target || !cardId} onClick={() => perform(() => askCard(gameId, target, cardId))}>Vraag kaart</button>
+      </section>}
+      {warning}<h2>Spelverloop</h2><ul>{list(game.state?.log).slice(-8).reverse().map((text, i) => <li key={i}>{text}</li>)}</ul>
+      <p className="note">De kaartteksten en illustraties zijn deels tijdelijk en worden later vervangen door de officiële EVA-kaarten.</p>
+    </section>{overlay}</main>;
 }

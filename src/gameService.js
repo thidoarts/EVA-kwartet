@@ -106,9 +106,51 @@ export async function startGame(id) {
     });
     game.state = { turnPlayerId: ids[0], turnNumber: 1, log: [], drawPile: deck.slice(dealTotal) };
     game.meta.status = "playing";
+    ids.forEach(uid => detectQuartets(game, uid));
     return game;
   });
 }
+function detectQuartets(game, uid) {
+  const player = game.players[uid];
+  const hand = toList(player.hand);
+  const completed = player.completed || {};
+  const pending = player.pendingQuartets || {};
+  for (const quartet of cards.quartets) {
+    if (completed[quartet.id] || pending[quartet.id]) continue;
+    const required = quartet.cards.map(card => card.id);
+    if (required.every(id => hand.some(card => card.id === id))) {
+      pending[quartet.id] = { name: quartet.name, statement: quartet.statement };
+    }
+  }
+  player.pendingQuartets = pending;
+}
+
+export async function confirmQuartet(id, quartetId) {
+  const player = currentPlayer(id);
+  return changeGame(id, game => {
+    if (game.meta.status !== "playing") throw Error("Het spel is niet actief.");
+    const p = game.players?.[player.uid];
+    if (!p?.pendingQuartets?.[quartetId]) throw Error("Geen kwartet om te bevestigen.");
+    const quartet = cards.quartets.find(q => q.id === quartetId);
+    if (!quartet) throw Error("Onbekend kwartet.");
+    const hand = toList(p.hand);
+    if (!quartet.cards.every(c => hand.some(h => h.id === c.id))) throw Error("Dit kwartet is niet meer compleet.");
+    p.hand = hand.filter(c => !quartet.cards.some(qc => qc.id === c.id));
+    p.completed ||= {};
+    if (p.completed[quartetId]) throw Error("Dit kwartet is al geteld.");
+    p.completed[quartetId] = { name: quartet.name, confirmedAt: now() };
+    delete p.pendingQuartets[quartetId];
+    p.quartets = Object.keys(p.completed).length;
+    const log = toList(game.state.log);
+    log.push(`${p.name} heeft kwartet ${quartet.name} besproken en gelegd.`);
+    game.state.log = log.slice(-20);
+    detectQuartets(game, player.uid);
+    const total = Object.values(game.players).reduce((n, entry) => n + Object.keys(entry.completed || {}).length, 0);
+    if (total === cards.quartets.length) game.meta.status = "finished";
+    return game;
+  });
+}
+
 export async function askCard(id, targetId, requestedCardId) {
   const player = currentPlayer(id);
   const card = cardById[requestedCardId];
@@ -117,6 +159,7 @@ export async function askCard(id, targetId, requestedCardId) {
     if (game.meta.status !== "playing") throw Error("Het spel is niet actief.");
     if (game.state.turnPlayerId !== player.uid) throw Error("Je bent niet aan de beurt.");
     if (!game.players?.[player.uid] || !game.players?.[targetId] || player.uid === targetId) throw Error("Kies een andere speler.");
+    if (Object.keys(game.players[player.uid].pendingQuartets || {}).length) throw Error("Bespreek en bevestig eerst je kwartet.");
     const ownHand = toList(game.players[player.uid].hand);
     const targetHand = toList(game.players[targetId].hand);
     if (ownHand.some(c => c.id === requestedCardId)) throw Error("Deze kaart heb je al.");
@@ -144,6 +187,7 @@ export async function askCard(id, targetId, requestedCardId) {
       log.push(`${targetName} had ${card.title} niet. ${targetName} is nu aan de beurt.`);
     }
     game.state.log = log.slice(-20);
+    detectQuartets(game, player.uid);
     return game;
   });
 }
