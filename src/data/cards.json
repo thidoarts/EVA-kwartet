@@ -3,343 +3,610 @@
     {
       "id": "sociaal-veilige-werkomgeving",
       "name": "Sociaal veilige werkomgeving",
-      "statement": "Bespreek een concrete situatie waarin aanspreken lastig was.",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
       "cards": [
         {
-          "id": "rol-van-de-omstander",
+          "id": "sociaal-veilige-werkomgeving-rol-van-de-omstander",
           "title": "Rol van de omstander",
-          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
+          "fact": "Teams waarin mensen zich veilig voelen melden vaker incidenten en bijna-ongelukken.",
+          "statement": "Je moet elkaar als collega’s altijd kunnen aanspreken op gedrag, ook als het ongemakkelijk voelt.",
           "image": {
             "src": "assets/cards/sociaal-veilige-werkomgeving/rol-van-de-omstander.webp",
             "alt": "Illustratie bij Rol van de omstander"
           }
         },
         {
-          "id": "elkaar-aanspreken",
-          "title": "Elkaar aanspreken",
-          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
+          "id": "sociaal-veilige-werkomgeving-inclusiviteit-diversiteit",
+          "title": "Inclusiviteit & diversiteit",
+          "fact": "Teams met verschillende achtergronden en perspectieven zorgen voor meer creativiteit, innovatie en betere prestaties binnen RWS.",
+          "statement": "Het bevorderen van inclusie en een veilige werkomgeving begint bij goed leiderschap.",
           "image": {
-            "src": "assets/cards/sociaal-veilige-werkomgeving/elkaar-aanspreken.webp",
-            "alt": "Illustratie bij Elkaar aanspreken"
+            "src": "assets/cards/sociaal-veilige-werkomgeving/inclusiviteit-diversiteit.webp",
+            "alt": "Illustratie bij Inclusiviteit & diversiteit"
           }
         },
         {
-          "id": "melden",
-          "title": "Melden",
-          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
+          "id": "sociaal-veilige-werkomgeving-psychologische-veiligheid",
+          "title": "Psychologische veiligheid",
+          "fact": "Psychologische veiligheid is de mate waarin mensen zich vrij voelen om zich uit te spreken, zonder angst voor negatieve gevolgen.",
+          "statement": "Professioneel samenwerken betekent dat je kritiek moet kunnen incasseren.",
           "image": {
-            "src": "assets/cards/sociaal-veilige-werkomgeving/melden.webp",
-            "alt": "Illustratie bij Melden"
+            "src": "assets/cards/sociaal-veilige-werkomgeving/psychologische-veiligheid.webp",
+            "alt": "Illustratie bij Psychologische veiligheid"
           }
         },
         {
-          "id": "sociale-veiligheid",
-          "title": "Sociale veiligheid",
-          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
+          "id": "sociaal-veilige-werkomgeving-ongewenst-gedrag-melden",
+          "title": "Ongewenst gedrag melden",
+          "fact": "Binnen RWS zijn er aangewezen vertrouwenspersonen: zij bieden opvang, luisteren en geven advies.",
+          "statement": "Humor op de werkvloer moet altijd kunnen.",
           "image": {
-            "src": "assets/cards/sociaal-veilige-werkomgeving/sociale-veiligheid.webp",
-            "alt": "Illustratie bij Sociale veiligheid"
+            "src": "assets/cards/sociaal-veilige-werkomgeving/ongewenst-gedrag-melden.webp",
+            "alt": "Illustratie bij Ongewenst gedrag melden"
           }
         }
       ]
     },
     {
-      "id": "veilig-werken",
-      "name": "Veilig werken",
-      "statement": "Welke afspraak helpt jou om veilig te werken?",
+      "id": "integrale-beveiliging",
+      "name": "Integrale beveiliging",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
       "cards": [
         {
-          "id": "voorbereiding",
-          "title": "Voorbereiding",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "integrale-beveiliging-cybersecurity",
+          "title": "Cybersecurity",
+          "fact": "Phishing is één van de meest voorkomende cyberaanvallen binnen organisaties.",
+          "statement": "Ik ben geen interessant doelwit voor cybercriminelen.",
           "image": {
-            "src": "assets/cards/veilig-werken/voorbereiding.webp",
-            "alt": "Illustratie bij Voorbereiding"
+            "src": "assets/cards/integrale-beveiliging/cybersecurity.webp",
+            "alt": "Illustratie bij Cybersecurity"
           }
         },
         {
-          "id": "risicos-herkennen",
-          "title": "Risico’s herkennen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "integrale-beveiliging-fysieke-beveiliging",
+          "title": "Fysieke beveiliging",
+          "fact": "Fysieke beveiliging bestaat uit organisatorische (bv. bezoekersregistratie), elektronische (bv. cameratoezicht) en bouwkundige maatregelen (bv. toegangshekken).",
+          "statement": "Iedere bezoeker moet altijd begeleid worden.",
           "image": {
-            "src": "assets/cards/veilig-werken/risicos-herkennen.webp",
-            "alt": "Illustratie bij Risico’s herkennen"
+            "src": "assets/cards/integrale-beveiliging/fysieke-beveiliging.webp",
+            "alt": "Illustratie bij Fysieke beveiliging"
           }
         },
         {
-          "id": "veiligheidsafspraken",
-          "title": "Veiligheidsafspraken",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "integrale-beveiliging-privacy-avg",
+          "title": "Privacy (AVG)",
+          "fact": "Veel datalekken ontstaan door menselijk handelen.",
+          "statement": "Privacyregels beschermen persoonsgegevens, maar staan ook innovatie binnen in de weg",
           "image": {
-            "src": "assets/cards/veilig-werken/veiligheidsafspraken.webp",
-            "alt": "Illustratie bij Veiligheidsafspraken"
+            "src": "assets/cards/integrale-beveiliging/privacy-avg.webp",
+            "alt": "Illustratie bij Privacy (AVG)"
           }
         },
         {
-          "id": "stopmoment",
-          "title": "Stopmoment",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "integrale-beveiliging-social-engineering",
+          "title": "Social engineering",
+          "fact": "Social engineering is het beïnvloeden of manipuleren van mensen om toegang te krijgen tot informatie, systemen of locaties.",
+          "statement": "Het is beter om één keer te veel te controleren dan één keer te veel te vertrouwen.",
           "image": {
-            "src": "assets/cards/veilig-werken/stopmoment.webp",
-            "alt": "Illustratie bij Stopmoment"
+            "src": "assets/cards/integrale-beveiliging/social-engineering.webp",
+            "alt": "Illustratie bij Social engineering"
           }
         }
       ]
     },
     {
-      "id": "samenwerken",
-      "name": "Samenwerken",
-      "statement": "Wat maakt samenwerking veilig en duidelijk?",
+      "id": "werken-volgens-afspraken",
+      "name": "Werken volgens afspraken",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
       "cards": [
         {
-          "id": "rollen-verduidelijken",
-          "title": "Rollen verduidelijken",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "werken-volgens-afspraken-gedragsregels",
+          "title": "Gedragsregels",
+          "fact": "RWS hanteert eigen ‘gedragsregels veiligheid’ voor zowel medewerkers als voor leidinggevenden. Voor leidinggevenden gelden daarnaast specifieke gedragsregels.",
+          "statement": "Veilig werken begint bij gedrag, niet bij regels.",
           "image": {
-            "src": "assets/cards/samenwerken/rollen-verduidelijken.webp",
-            "alt": "Illustratie bij Rollen verduidelijken"
+            "src": "assets/cards/werken-volgens-afspraken/gedragsregels.webp",
+            "alt": "Illustratie bij Gedragsregels"
           }
         },
         {
-          "id": "overdracht",
-          "title": "Overdracht",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "werken-volgens-afspraken-veiligheidshuisregels",
+          "title": "Veiligheidshuisregels",
+          "fact": "Op alle locaties van RWS gelden veiligheidshuisregels waaraan iedereen zich moet houden.",
+          "statement": "Regels zijn er om van af te wijken als de situatie daarom vraagt.",
           "image": {
-            "src": "assets/cards/samenwerken/overdracht.webp",
-            "alt": "Illustratie bij Overdracht"
+            "src": "assets/cards/werken-volgens-afspraken/veiligheidshuisregels.webp",
+            "alt": "Illustratie bij Veiligheidshuisregels"
           }
         },
         {
-          "id": "hulp-vragen",
-          "title": "Hulp vragen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "werken-volgens-afspraken-meldprocedures-mir",
+          "title": "Meldprocedures (MIR)",
+          "fact": "Via het Meldpunt incidenten Rijkswaterstaat (MIR) meld je alle veiligheidsincidenten, zoals gevaarlijke situaties, (bijna-)ongevallen en agressie en geweld.",
+          "statement": "Het melden van veiligheidsincidenten maakt RWS veiliger.",
           "image": {
-            "src": "assets/cards/samenwerken/hulp-vragen.webp",
-            "alt": "Illustratie bij Hulp vragen"
+            "src": "assets/cards/werken-volgens-afspraken/meldprocedures-mir.webp",
+            "alt": "Illustratie bij Meldprocedures (MIR)"
           }
         },
         {
-          "id": "afstemmen",
-          "title": "Afstemmen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "werken-volgens-afspraken-kivip",
+          "title": "KIViP",
+          "fact": "Het Kader Integrale Veiligheid in Projecten (KIViP) beschrijft wat geregeld moet worden om veiligheid te borgen in een project.",
+          "statement": "Veiligheid moet al in de ontwerpfase even zwaar meewegen als tijd, geld en kwaliteit.",
           "image": {
-            "src": "assets/cards/samenwerken/afstemmen.webp",
-            "alt": "Illustratie bij Afstemmen"
+            "src": "assets/cards/werken-volgens-afspraken/kivip.webp",
+            "alt": "Illustratie bij KIViP"
           }
         }
       ]
     },
     {
-      "id": "melden-en-leren",
-      "name": "Melden en leren",
-      "statement": "Hoe zorgen we dat meldingen leiden tot verbeteringen?",
+      "id": "veiligheid-bij-rws",
+      "name": "Veiligheid bij RWS",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
       "cards": [
         {
-          "id": "bijna-incident",
-          "title": "Bijna-incident",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "veiligheid-bij-rws-veiligheid",
+          "title": "Veiligheid",
+          "fact": "Het veiligheidsmotto van RWS is ‘Iedereen elke dag veilig thuis’. Als het gaat om de arbeidsveiligheid streven we naar nul doden en nul ernstig gewonden.",
+          "statement": "Een organisatie als RWS moet veiligheid altijd op één zetten.",
           "image": {
-            "src": "assets/cards/melden-en-leren/bijna-incident.webp",
-            "alt": "Illustratie bij Bijna-incident"
+            "src": "assets/cards/veiligheid-bij-rws/veiligheid.webp",
+            "alt": "Illustratie bij Veiligheid"
           }
         },
         {
-          "id": "melding-doen",
-          "title": "Melding doen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "veiligheid-bij-rws-leren-van-fouten",
+          "title": "Leren van fouten",
+          "fact": "RWS onderzoekt sinds 2007 structureel de oorzaken van ernstige incidenten bij eigen personeel, aannemers, of waarbij RWS betrokken was als actor.",
+          "statement": "Bij RWS mag je fouten maken mag, zolang je er maar van leert.",
           "image": {
-            "src": "assets/cards/melden-en-leren/melding-doen.webp",
-            "alt": "Illustratie bij Melding doen"
+            "src": "assets/cards/veiligheid-bij-rws/leren-van-fouten.webp",
+            "alt": "Illustratie bij Leren van fouten"
           }
         },
         {
-          "id": "oorzaken-bespreken",
-          "title": "Oorzaken bespreken",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "veiligheid-bij-rws-veiligheidscampagne-eva",
+          "title": "Veiligheidscampagne EVA",
+          "fact": "EVA staat voor Eerlijk, Veilig en Aanspreekbaar en is de veiligheidscampagne van RWS. Het doel is dat elke collega veiligheid op het netvlies heeft.",
+          "statement": "We delen binnen RWS regelmatig veiligheidsdilemma’s met collega’s en partners.",
           "image": {
-            "src": "assets/cards/melden-en-leren/oorzaken-bespreken.webp",
-            "alt": "Illustratie bij Oorzaken bespreken"
+            "src": "assets/cards/veiligheid-bij-rws/veiligheidscampagne-eva.webp",
+            "alt": "Illustratie bij Veiligheidscampagne EVA"
           }
         },
         {
-          "id": "verbeteractie",
-          "title": "Verbeteractie",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "veiligheid-bij-rws-bedrijfscultuur",
+          "title": "Bedrijfscultuur",
+          "fact": "RWS wil doorgroeien naar een cultuur waarin mensen zich uitspreken over risico’s, dilemma’s, fouten en onveilig gedrag.",
+          "statement": "Proactiviteit betekent dat je ook durft te stoppen met (mogelijk) onveilig werk.",
           "image": {
-            "src": "assets/cards/melden-en-leren/verbeteractie.webp",
-            "alt": "Illustratie bij Verbeteractie"
+            "src": "assets/cards/veiligheid-bij-rws/bedrijfscultuur.webp",
+            "alt": "Illustratie bij Bedrijfscultuur"
           }
         }
       ]
     },
     {
-      "id": "werkdruk-en-aandacht",
-      "name": "Werkdruk en aandacht",
-      "statement": "Hoe herken je dat werkdruk de veiligheid beïnvloedt?",
+      "id": "houding-gedrag",
+      "name": "Houding & gedrag",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
       "cards": [
         {
-          "id": "prioriteiten-stellen",
-          "title": "Prioriteiten stellen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "houding-gedrag-aanspreken",
+          "title": "Aanspreken",
+          "fact": "In een open aanspreekcultuur spreken we elkaar respectvol aan en signaleren we fouten en grensoverschrijdend gedrag tijdig.",
+          "statement": "Iedere RWS’er heeft de verantwoordelijkheid collega’s aan te spreken op onveilig of ongewenst gedrag.",
           "image": {
-            "src": "assets/cards/werkdruk-en-aandacht/prioriteiten-stellen.webp",
-            "alt": "Illustratie bij Prioriteiten stellen"
+            "src": "assets/cards/houding-gedrag/aanspreken.webp",
+            "alt": "Illustratie bij Aanspreken"
           }
         },
         {
-          "id": "pauze-nemen",
-          "title": "Pauze nemen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/werkdruk-en-aandacht/pauze-nemen.webp",
-            "alt": "Illustratie bij Pauze nemen"
-          }
-        },
-        {
-          "id": "afleiding",
-          "title": "Afleiding",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/werkdruk-en-aandacht/afleiding.webp",
-            "alt": "Illustratie bij Afleiding"
-          }
-        },
-        {
-          "id": "grenzen-aangeven",
-          "title": "Grenzen aangeven",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/werkdruk-en-aandacht/grenzen-aangeven.webp",
-            "alt": "Illustratie bij Grenzen aangeven"
-          }
-        }
-      ]
-    },
-    {
-      "id": "communicatie",
-      "name": "Communicatie",
-      "statement": "Wanneer helpt een duidelijke boodschap om risico’s te voorkomen?",
-      "cards": [
-        {
-          "id": "duidelijke-instructie",
-          "title": "Duidelijke instructie",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/communicatie/duidelijke-instructie.webp",
-            "alt": "Illustratie bij Duidelijke instructie"
-          }
-        },
-        {
-          "id": "doorvragen",
-          "title": "Doorvragen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/communicatie/doorvragen.webp",
-            "alt": "Illustratie bij Doorvragen"
-          }
-        },
-        {
-          "id": "terugkoppelen",
-          "title": "Terugkoppelen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/communicatie/terugkoppelen.webp",
-            "alt": "Illustratie bij Terugkoppelen"
-          }
-        },
-        {
-          "id": "luisteren",
-          "title": "Luisteren",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/communicatie/luisteren.webp",
-            "alt": "Illustratie bij Luisteren"
-          }
-        }
-      ]
-    },
-    {
-      "id": "incident-en-herstel",
-      "name": "Incident en herstel",
-      "statement": "Wat helpt na een incident om veilig verder te werken?",
-      "cards": [
-        {
-          "id": "eerste-reactie",
-          "title": "Eerste reactie",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/incident-en-herstel/eerste-reactie.webp",
-            "alt": "Illustratie bij Eerste reactie"
-          }
-        },
-        {
-          "id": "situatie-veiligstellen",
-          "title": "Situatie veiligstellen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/incident-en-herstel/situatie-veiligstellen.webp",
-            "alt": "Illustratie bij Situatie veiligstellen"
-          }
-        },
-        {
-          "id": "nazorg",
-          "title": "Nazorg",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/incident-en-herstel/nazorg.webp",
-            "alt": "Illustratie bij Nazorg"
-          }
-        },
-        {
-          "id": "evalueren",
-          "title": "Evalueren",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
-          "image": {
-            "src": "assets/cards/incident-en-herstel/evalueren.webp",
-            "alt": "Illustratie bij Evalueren"
-          }
-        }
-      ]
-    },
-    {
-      "id": "veiligheidscultuur",
-      "name": "Veiligheidscultuur",
-      "statement": "Welk gedrag draagt bij aan een open veiligheidscultuur?",
-      "cards": [
-        {
-          "id": "voorbeeldgedrag",
+          "id": "houding-gedrag-voorbeeldgedrag",
           "title": "Voorbeeldgedrag",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "fact": "Leidinggevenden en projectleiders hebben een grote invloed op gedragscultuur: wat zij doen en zeggen bepaalt vaak de norm op de werkvloer.",
+          "statement": "Je bent altijd zelf verantwoordelijk voor je eigen veiligheid.",
           "image": {
-            "src": "assets/cards/veiligheidscultuur/voorbeeldgedrag.webp",
+            "src": "assets/cards/houding-gedrag/voorbeeldgedrag.webp",
             "alt": "Illustratie bij Voorbeeldgedrag"
           }
         },
         {
-          "id": "vertrouwen",
-          "title": "Vertrouwen",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "houding-gedrag-gebruik-van-pbms",
+          "title": "Gebruik van PBM’s",
+          "fact": "Het correct gebruik van persoonlijke beschermingsmiddelen (PBM) verkleint aantoonbaar het risico op letsel.",
+          "statement": "Het dragen van PBM’s betreft je eigen veiligheid en is dus een persoonlijke keuze.",
           "image": {
-            "src": "assets/cards/veiligheidscultuur/vertrouwen.webp",
-            "alt": "Illustratie bij Vertrouwen"
+            "src": "assets/cards/houding-gedrag/gebruik-van-pbms.webp",
+            "alt": "Illustratie bij Gebruik van PBM’s"
           }
         },
         {
-          "id": "feedback-geven",
-          "title": "Feedback geven",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "houding-gedrag-meldingsbereidheid",
+          "title": "Meldingsbereidheid",
+          "fact": "Het Meldpunt Incidenten Rijkswaterstaat is het loket waar je alle (mogelijke) veiligheids- incidenten kunt melden, zoals (bijna-)ongevallen en geweld of agressie tegen medewerkers.",
+          "statement": "Het niet melden van een bijna-incident is even risicovol als het veroorzaken ervan.",
           "image": {
-            "src": "assets/cards/veiligheidscultuur/feedback-geven.webp",
-            "alt": "Illustratie bij Feedback geven"
+            "src": "assets/cards/houding-gedrag/meldingsbereidheid.webp",
+            "alt": "Illustratie bij Meldingsbereidheid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arbeidsveiligheid-verantwoordelijkheid",
+      "name": "Arbeidsveiligheid & verantwoordelijkheid",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "arbeidsveiligheid-verantwoordelijkheid-eigen-werkplek",
+          "title": "Eigen werkplek",
+          "fact": "Een opgeruimde en overzichtelijke werkplek verkleint de kans op incidenten.",
+          "statement": "Een veilige werkplek is vooral de verantwoordelijkheid van de organisatie.",
+          "image": {
+            "src": "assets/cards/arbeidsveiligheid-verantwoordelijkheid/eigen-werkplek.webp",
+            "alt": "Illustratie bij Eigen werkplek"
           }
         },
         {
-          "id": "samen-verbeteren",
-          "title": "Samen verbeteren",
-          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "id": "arbeidsveiligheid-verantwoordelijkheid-on-veiligheid-herkennen",
+          "title": "(On)veiligheid herkennen",
+          "fact": "Veel incidenten ontstaan doordat onveilige situaties wel worden gezien, maar niet worden herkend als risico.",
+          "statement": "Als iets al vaker is gedaan zonder problemen, zal het wel veilig zijn.",
           "image": {
-            "src": "assets/cards/veiligheidscultuur/samen-verbeteren.webp",
-            "alt": "Illustratie bij Samen verbeteren"
+            "src": "assets/cards/arbeidsveiligheid-verantwoordelijkheid/on-veiligheid-herkennen.webp",
+            "alt": "Illustratie bij (On)veiligheid herkennen"
+          }
+        },
+        {
+          "id": "arbeidsveiligheid-verantwoordelijkheid-lmra",
+          "title": "LMRA",
+          "fact": "Een Laatste Minuut Risico Analyse (LMRA) helpt om vlak voor de start te controleren of het werk veilig kan worden uitgevoerd.",
+          "statement": "Bij routinewerk voegt een LMRA weinig toe.",
+          "image": {
+            "src": "assets/cards/arbeidsveiligheid-verantwoordelijkheid/lmra.webp",
+            "alt": "Illustratie bij LMRA"
+          }
+        },
+        {
+          "id": "arbeidsveiligheid-verantwoordelijkheid-ri-e",
+          "title": "RI&E",
+          "fact": "Een Risico Inventarisatie en Evaluatie (RI&E) brengt risico’s structureel in kaart en vormt de basis voor verbetermaatregelen.",
+          "statement": "Risico’s die al lang bestaan, horen blijkbaar bij het werk.",
+          "image": {
+            "src": "assets/cards/arbeidsveiligheid-verantwoordelijkheid/ri-e.webp",
+            "alt": "Illustratie bij RI&E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "persoonlijke-veiligheid",
+      "name": "Persoonlijke veiligheid",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "persoonlijke-veiligheid-gehoorbescherming",
+          "title": "Gehoorbescherming",
+          "fact": "Gehoorschade kan al optreden boven 80 dB(A).",
+          "statement": "Je merkt zelf wel wanneer geluid schadelijk wordt.",
+          "image": {
+            "src": "assets/cards/persoonlijke-veiligheid/gehoorbescherming.webp",
+            "alt": "Illustratie bij Gehoorbescherming"
+          }
+        },
+        {
+          "id": "persoonlijke-veiligheid-temperatuur",
+          "title": "Temperatuur",
+          "fact": "Er is geen wettelijke maximumtemperatuur voor werk, maar werkgevers moeten maatregelen nemen als de temperatuur nadelig is voor de gezondheid.",
+          "statement": "Goede klimaatregulatie in een werkomgeving bestaat niet.",
+          "image": {
+            "src": "assets/cards/persoonlijke-veiligheid/temperatuur.webp",
+            "alt": "Illustratie bij Temperatuur"
+          }
+        },
+        {
+          "id": "persoonlijke-veiligheid-agressie-nazorg",
+          "title": "Agressie & nazorg",
+          "fact": "Tijdige nazorg kan bijdragen aan het verwerken van een ingrijpende gebeurtenis en het verminderen van langdurige stressklachten.",
+          "statement": "Nazorg na een agressie-incident moet verplicht zijn voor iedere betrokken medewerker.",
+          "image": {
+            "src": "assets/cards/persoonlijke-veiligheid/agressie-nazorg.webp",
+            "alt": "Illustratie bij Agressie & nazorg"
+          }
+        },
+        {
+          "id": "persoonlijke-veiligheid-vitaliteit",
+          "title": "Vitaliteit",
+          "fact": "Binnen RWS is er een Health Coach Program waarbij je concrete handvatten krijgt om naar een gezonde leefstijl toe te werken (zie vitaliteit op Rijksportaal).",
+          "statement": "Werkdruk is de grootste bedreiging voor de vitaliteit van medewerkers.",
+          "image": {
+            "src": "assets/cards/persoonlijke-veiligheid/vitaliteit.webp",
+            "alt": "Illustratie bij Vitaliteit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vitaliteit",
+      "name": "Vitaliteit",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "vitaliteit-bewegingsarmoede",
+          "title": "Bewegingsarmoede",
+          "fact": "Een wandeling van 15 minuten levert meer op voor je werkdag dan 15 minuten extra doorwerken.",
+          "statement": "Het is de taak van de leidinggevende om ervoor te zorgen dat medewerkers zich fit voelen.",
+          "image": {
+            "src": "assets/cards/vitaliteit/bewegingsarmoede.webp",
+            "alt": "Illustratie bij Bewegingsarmoede"
+          }
+        },
+        {
+          "id": "vitaliteit-beeldschermwerk",
+          "title": "Beeldschermwerk",
+          "fact": "Langdurig beeldschermwerk kan leiden tot vermoeide ogen, concentratieverlies en klachten aan nek, schouders en armen.",
+          "statement": "Medewerkers zijn zelf verantwoordelijk voor een goede beeldschermwerkplek, ongeacht of zij thuis, onderweg of op kantoor werken.",
+          "image": {
+            "src": "assets/cards/vitaliteit/beeldschermwerk.webp",
+            "alt": "Illustratie bij Beeldschermwerk"
+          }
+        },
+        {
+          "id": "vitaliteit-psychosociale-arbeidsbelasting-psa",
+          "title": "Psychosociale Arbeidsbelasting (PSA)",
+          "fact": "Een goede nachtrust, voldoende beweging en sterke sociale verbinding draagt bij aan meer energie, veerkracht en werkplezier.",
+          "statement": "Mentale gezondheid is een privézaak en hoort geen onderwerp van gesprek te zijn op het werk.",
+          "image": {
+            "src": "assets/cards/vitaliteit/psychosociale-arbeidsbelasting-psa.webp",
+            "alt": "Illustratie bij Psychosociale Arbeidsbelasting (PSA)"
+          }
+        },
+        {
+          "id": "vitaliteit-werkdruk",
+          "title": "Werkdruk",
+          "fact": "Energieverlies op werk ontstaat vooral wanneer de verantwoordelijkheid groot is, maar de ruimte om zelf te sturen klein.",
+          "statement": "De grootste veiligheidsrisico’s ontstaan op kantoor, wanneer keuzes onder (tijds)druk worden gemaakt.",
+          "image": {
+            "src": "assets/cards/vitaliteit/werkdruk.webp",
+            "alt": "Illustratie bij Werkdruk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incidentmanagement",
+      "name": "Incidentmanagement",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "incidentmanagement-revi",
+          "title": "REVI",
+          "fact": "De Richtlijn Eerste Veiligheidsmaatregelen bij Incidenten (REVI) is een richtlijn om de veiligheid bij ongevallen op de weg te waarborgen.",
+          "statement": "Afwijken van de REVI kan, zolang je het goed kunt onderbouwen.",
+          "image": {
+            "src": "assets/cards/incidentmanagement/revi.webp",
+            "alt": "Illustratie bij REVI"
+          }
+        },
+        {
+          "id": "incidentmanagement-samenwerking-bergers",
+          "title": "Samenwerking bergers",
+          "fact": "Er zijn aparte meldpunten voor personenauto’s (LCM) en vrachtwagens (CMV). Deze coördineren de berging en schakelen specialisten in.",
+          "statement": "De samenwerking tussen weginspecteur en berger is belangrijker dan de veiligheidsmaatregelen op locatie.",
+          "image": {
+            "src": "assets/cards/incidentmanagement/samenwerking-bergers.webp",
+            "alt": "Illustratie bij Samenwerking bergers"
+          }
+        },
+        {
+          "id": "incidentmanagement-afhandeling-incident",
+          "title": "Afhandeling incident",
+          "fact": "Binnen RWS is Rijksportaal Grip-IQ de plek voor al je vragen over wegverkeers- management procedures.",
+          "statement": "Navigatie-apps (die files direct omleiden) maken de rol van de RWS-verkeerscentrale bij incident-omleidingen overbodig.",
+          "image": {
+            "src": "assets/cards/incidentmanagement/afhandeling-incident.webp",
+            "alt": "Illustratie bij Afhandeling incident"
+          }
+        },
+        {
+          "id": "incidentmanagement-communicatie",
+          "title": "Communicatie",
+          "fact": "RWS zet social media in als digitaal verkeers- management om incidenten sneller op te lossen, te waarschuwen en bewustwording te vergroten.",
+          "statement": "Snel handelen is beter dan wachten op afstemming terwijl de verkeerssituatie verslechtert.",
+          "image": {
+            "src": "assets/cards/incidentmanagement/communicatie.webp",
+            "alt": "Illustratie bij Communicatie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "werk-in-uitvoering",
+      "name": "Werk in uitvoering",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "werk-in-uitvoering-wegafzettingen",
+          "title": "Wegafzettingen",
+          "fact": "Wegafzettingen zijn essentieel om wegwerkers en weggebruikers te beschermen en moeten voldoen aan strikte richtlijnen.",
+          "statement": "Wegafzettingen die zorgen voor een voldoende veilige en gezonde werkruimte zijn belangrijker dan het beperken van verkeershinder.",
+          "image": {
+            "src": "assets/cards/werk-in-uitvoering/wegafzettingen.webp",
+            "alt": "Illustratie bij Wegafzettingen"
+          }
+        },
+        {
+          "id": "werk-in-uitvoering-planning",
+          "title": "Planning",
+          "fact": "Tijdsdruk is een belangrijke factor bij het ontstaan van fouten en onveilige situaties tijdens werkzaamheden.",
+          "statement": "’s Nachts werken zorgt voor een krappere planning, waardoor veiligheid onder druk komt te staan.",
+          "image": {
+            "src": "assets/cards/werk-in-uitvoering/planning.webp",
+            "alt": "Illustratie bij Planning"
+          }
+        },
+        {
+          "id": "werk-in-uitvoering-samenwerking-buiten",
+          "title": "Samenwerking buiten",
+          "fact": "RWS werkt met lange ketens van aannemers en onderaannemers, waarbij er veel verschillende talen gesproken worden.",
+          "statement": "RWS moet eisen in de contracten dat de opdrachtnemer maximaal vier onderaannemers inhuurt.",
+          "image": {
+            "src": "assets/cards/werk-in-uitvoering/samenwerking-buiten.webp",
+            "alt": "Illustratie bij Samenwerking buiten"
+          }
+        },
+        {
+          "id": "werk-in-uitvoering-risicos",
+          "title": "Risico’s",
+          "fact": "Aanrijdgevaar is een top-3 veiligheidsrisico van Rijkswaterstaat.",
+          "statement": "We moeten zo min mogelijk werken langs een snelweg die in gebruik is.",
+          "image": {
+            "src": "assets/cards/werk-in-uitvoering/risicos.webp",
+            "alt": "Illustratie bij Risico’s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veiligheid-bedienproces",
+      "name": "Veiligheid bedienproces",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "veiligheid-bedienproces-afleiding-focus",
+          "title": "Afleiding & focus",
+          "fact": "Afleiding tijdens bediening vergroot de kans op fouten aanzienlijk, vooral in situaties met tijdsdruk of complexe systemen.",
+          "statement": "Multitasken hoort bij het werk en maakt je juist effectiever als bedienaar.",
+          "image": {
+            "src": "assets/cards/veiligheid-bedienproces/afleiding-focus.webp",
+            "alt": "Illustratie bij Afleiding & focus"
+          }
+        },
+        {
+          "id": "veiligheid-bedienproces-bedienprocedures",
+          "title": "Bedienprocedures",
+          "fact": "Bedienprocedures zijn opgesteld om risico’s te minimaliseren en eenduidig handelen te borgen, vooral bij afwijkende situaties.",
+          "statement": "Afwijken van procedures mag, als je weet wat je doet.",
+          "image": {
+            "src": "assets/cards/veiligheid-bedienproces/bedienprocedures.webp",
+            "alt": "Illustratie bij Bedienprocedures"
+          }
+        },
+        {
+          "id": "veiligheid-bedienproces-samenlooprisicos",
+          "title": "Samenlooprisico’s",
+          "fact": "Het afwisselen tussen onderhoud en bediening vergroot de kans op fouten, doordat mensen moeten schakelen en verantwoordelijkheden niet altijd duidelijk zijn.",
+          "statement": "Bediening en onderhoud kunnen veilig tegelijk plaatsvinden.",
+          "image": {
+            "src": "assets/cards/veiligheid-bedienproces/samenlooprisicos.webp",
+            "alt": "Illustratie bij Samenlooprisico’s"
+          }
+        },
+        {
+          "id": "veiligheid-bedienproces-overdracht-dienstwissel",
+          "title": "Overdracht dienstwissel",
+          "fact": "Onvolledige overdracht tussen diensten is een belangrijke oorzaak van fouten en misverstanden in de bediening.",
+          "statement": "Zonder volledige overdracht kun je geen veilige bediening garanderen.",
+          "image": {
+            "src": "assets/cards/veiligheid-bedienproces/overdracht-dienstwissel.webp",
+            "alt": "Illustratie bij Overdracht dienstwissel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veiligheid-in-projecten",
+      "name": "Veiligheid in projecten",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "veiligheid-in-projecten-taken-bevoegdheden-en-verantwoordelijkheden-tbv",
+          "title": "Taken bevoegdheden en verantwoordelijkheden (TBV)",
+          "fact": "Iedereen heeft een rol binnen de veiligheid van het project.",
+          "statement": "Veiligheidsadviseurs zijn niet verantwoordelijk voor de veiligheid.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-projecten/taken-bevoegdheden-en-verantwoordelijkheden-tbv.webp",
+            "alt": "Illustratie bij Taken bevoegdheden en verantwoordelijkheden (TBV)"
+          }
+        },
+        {
+          "id": "veiligheid-in-projecten-sleutelmomenten",
+          "title": "Sleutelmomenten",
+          "fact": "Sleutelmomenten zijn ervoor om kritisch te kijken naar veiligheid.",
+          "statement": "Sleutelmomenten zijn een papieren werkelijkheid.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-projecten/sleutelmomenten.webp",
+            "alt": "Illustratie bij Sleutelmomenten"
+          }
+        },
+        {
+          "id": "veiligheid-in-projecten-ontplofbare-oorlogsresten",
+          "title": "Ontplofbare oorlogsresten",
+          "fact": "Nederland ligt bezaaid met niet-gesprongen explosieven uit onder andere de Tweede Wereldoorlog.",
+          "statement": "Ontplofbare oorlogsresten zijn niet gevaarlijk.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-projecten/ontplofbare-oorlogsresten.webp",
+            "alt": "Illustratie bij Ontplofbare oorlogsresten"
+          }
+        },
+        {
+          "id": "veiligheid-in-projecten-uitvoering",
+          "title": "Uitvoering",
+          "fact": "De verantwoordelijkheid van RWS houdt niet op tijdens de uitvoering.",
+          "statement": "RWS moet meer naar buiten.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-projecten/uitvoering.webp",
+            "alt": "Illustratie bij Uitvoering"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veiligheid-in-de-ontwerpfase",
+      "name": "Veiligheid in de ontwerpfase",
+      "statement": "Bespreek samen een stelling van een van de vier kaarten.",
+      "cards": [
+        {
+          "id": "veiligheid-in-de-ontwerpfase-bto-keuzes",
+          "title": "BTO-keuzes",
+          "fact": "Bouwkundige, Technische en Organisatorische (BTO-)keuzes verbeteren de veiligheid en gezondheid tijdens aanleg, onderhoud en beheer.",
+          "statement": "Een veiligheidsrisico hoeft niet met een BTO-keuze te worden opgelost wanneer het met procedures en instructies beheerst kan worden.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-de-ontwerpfase/bto-keuzes.webp",
+            "alt": "Illustratie bij BTO-keuzes"
+          }
+        },
+        {
+          "id": "veiligheid-in-de-ontwerpfase-veilig-onderhouden",
+          "title": "Veilig onderhouden",
+          "fact": "Onderhoud is noodzakelijk.",
+          "statement": "Onderhoud plegen bij verouderde objecten is gevaarlijk.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-de-ontwerpfase/veilig-onderhouden.webp",
+            "alt": "Illustratie bij Veilig onderhouden"
+          }
+        },
+        {
+          "id": "veiligheid-in-de-ontwerpfase-veilig-gebruiken",
+          "title": "Veilig gebruiken",
+          "fact": "Duurzaamheid is ook belangrijk om mee te nemen in de ontwerpfase.",
+          "statement": "Veiligheid gaat voor duurzaamheid.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-de-ontwerpfase/veilig-gebruiken.webp",
+            "alt": "Illustratie bij Veilig gebruiken"
+          }
+        },
+        {
+          "id": "veiligheid-in-de-ontwerpfase-vervanging-of-renovatie",
+          "title": "Vervanging of renovatie",
+          "fact": "Veel objecten zijn verouderd en aan vervanging of renovatie toe.",
+          "statement": "Vervangen is beter dan renoveren.",
+          "image": {
+            "src": "assets/cards/veiligheid-in-de-ontwerpfase/vervanging-of-renovatie.webp",
+            "alt": "Illustratie bij Vervanging of renovatie"
           }
         }
       ]
