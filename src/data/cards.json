@@ -8,7 +8,7 @@
         {
           "id": "rol-van-de-omstander",
           "title": "Rol van de omstander",
-          "fact": "Definitieve kaarttekst later uit de PDF overnemen.",
+          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
           "image": {
             "src": "assets/cards/sociaal-veilige-werkomgeving/rol-van-de-omstander.webp",
             "alt": "Illustratie bij Rol van de omstander"
@@ -17,7 +17,7 @@
         {
           "id": "elkaar-aanspreken",
           "title": "Elkaar aanspreken",
-          "fact": "Definitieve kaarttekst later uit de PDF overnemen.",
+          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
           "image": {
             "src": "assets/cards/sociaal-veilige-werkomgeving/elkaar-aanspreken.webp",
             "alt": "Illustratie bij Elkaar aanspreken"
@@ -26,7 +26,7 @@
         {
           "id": "melden",
           "title": "Melden",
-          "fact": "Definitieve kaarttekst later uit de PDF overnemen.",
+          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
           "image": {
             "src": "assets/cards/sociaal-veilige-werkomgeving/melden.webp",
             "alt": "Illustratie bij Melden"
@@ -35,10 +35,311 @@
         {
           "id": "sociale-veiligheid",
           "title": "Sociale veiligheid",
-          "fact": "Definitieve kaarttekst later uit de PDF overnemen.",
+          "fact": "Definitieve kaarttekst later uit de EVA-PDF overnemen.",
           "image": {
             "src": "assets/cards/sociaal-veilige-werkomgeving/sociale-veiligheid.webp",
             "alt": "Illustratie bij Sociale veiligheid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veilig-werken",
+      "name": "Veilig werken",
+      "statement": "Welke afspraak helpt jou om veilig te werken?",
+      "cards": [
+        {
+          "id": "voorbereiding",
+          "title": "Voorbereiding",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veilig-werken/voorbereiding.webp",
+            "alt": "Illustratie bij Voorbereiding"
+          }
+        },
+        {
+          "id": "risicos-herkennen",
+          "title": "Risico’s herkennen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veilig-werken/risicos-herkennen.webp",
+            "alt": "Illustratie bij Risico’s herkennen"
+          }
+        },
+        {
+          "id": "veiligheidsafspraken",
+          "title": "Veiligheidsafspraken",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veilig-werken/veiligheidsafspraken.webp",
+            "alt": "Illustratie bij Veiligheidsafspraken"
+          }
+        },
+        {
+          "id": "stopmoment",
+          "title": "Stopmoment",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veilig-werken/stopmoment.webp",
+            "alt": "Illustratie bij Stopmoment"
+          }
+        }
+      ]
+    },
+    {
+      "id": "samenwerken",
+      "name": "Samenwerken",
+      "statement": "Wat maakt samenwerking veilig en duidelijk?",
+      "cards": [
+        {
+          "id": "rollen-verduidelijken",
+          "title": "Rollen verduidelijken",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/samenwerken/rollen-verduidelijken.webp",
+            "alt": "Illustratie bij Rollen verduidelijken"
+          }
+        },
+        {
+          "id": "overdracht",
+          "title": "Overdracht",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/samenwerken/overdracht.webp",
+            "alt": "Illustratie bij Overdracht"
+          }
+        },
+        {
+          "id": "hulp-vragen",
+          "title": "Hulp vragen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/samenwerken/hulp-vragen.webp",
+            "alt": "Illustratie bij Hulp vragen"
+          }
+        },
+        {
+          "id": "afstemmen",
+          "title": "Afstemmen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/samenwerken/afstemmen.webp",
+            "alt": "Illustratie bij Afstemmen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "melden-en-leren",
+      "name": "Melden en leren",
+      "statement": "Hoe zorgen we dat meldingen leiden tot verbeteringen?",
+      "cards": [
+        {
+          "id": "bijna-incident",
+          "title": "Bijna-incident",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/melden-en-leren/bijna-incident.webp",
+            "alt": "Illustratie bij Bijna-incident"
+          }
+        },
+        {
+          "id": "melding-doen",
+          "title": "Melding doen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/melden-en-leren/melding-doen.webp",
+            "alt": "Illustratie bij Melding doen"
+          }
+        },
+        {
+          "id": "oorzaken-bespreken",
+          "title": "Oorzaken bespreken",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/melden-en-leren/oorzaken-bespreken.webp",
+            "alt": "Illustratie bij Oorzaken bespreken"
+          }
+        },
+        {
+          "id": "verbeteractie",
+          "title": "Verbeteractie",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/melden-en-leren/verbeteractie.webp",
+            "alt": "Illustratie bij Verbeteractie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "werkdruk-en-aandacht",
+      "name": "Werkdruk en aandacht",
+      "statement": "Hoe herken je dat werkdruk de veiligheid beïnvloedt?",
+      "cards": [
+        {
+          "id": "prioriteiten-stellen",
+          "title": "Prioriteiten stellen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/werkdruk-en-aandacht/prioriteiten-stellen.webp",
+            "alt": "Illustratie bij Prioriteiten stellen"
+          }
+        },
+        {
+          "id": "pauze-nemen",
+          "title": "Pauze nemen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/werkdruk-en-aandacht/pauze-nemen.webp",
+            "alt": "Illustratie bij Pauze nemen"
+          }
+        },
+        {
+          "id": "afleiding",
+          "title": "Afleiding",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/werkdruk-en-aandacht/afleiding.webp",
+            "alt": "Illustratie bij Afleiding"
+          }
+        },
+        {
+          "id": "grenzen-aangeven",
+          "title": "Grenzen aangeven",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/werkdruk-en-aandacht/grenzen-aangeven.webp",
+            "alt": "Illustratie bij Grenzen aangeven"
+          }
+        }
+      ]
+    },
+    {
+      "id": "communicatie",
+      "name": "Communicatie",
+      "statement": "Wanneer helpt een duidelijke boodschap om risico’s te voorkomen?",
+      "cards": [
+        {
+          "id": "duidelijke-instructie",
+          "title": "Duidelijke instructie",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/communicatie/duidelijke-instructie.webp",
+            "alt": "Illustratie bij Duidelijke instructie"
+          }
+        },
+        {
+          "id": "doorvragen",
+          "title": "Doorvragen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/communicatie/doorvragen.webp",
+            "alt": "Illustratie bij Doorvragen"
+          }
+        },
+        {
+          "id": "terugkoppelen",
+          "title": "Terugkoppelen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/communicatie/terugkoppelen.webp",
+            "alt": "Illustratie bij Terugkoppelen"
+          }
+        },
+        {
+          "id": "luisteren",
+          "title": "Luisteren",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/communicatie/luisteren.webp",
+            "alt": "Illustratie bij Luisteren"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incident-en-herstel",
+      "name": "Incident en herstel",
+      "statement": "Wat helpt na een incident om veilig verder te werken?",
+      "cards": [
+        {
+          "id": "eerste-reactie",
+          "title": "Eerste reactie",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/incident-en-herstel/eerste-reactie.webp",
+            "alt": "Illustratie bij Eerste reactie"
+          }
+        },
+        {
+          "id": "situatie-veiligstellen",
+          "title": "Situatie veiligstellen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/incident-en-herstel/situatie-veiligstellen.webp",
+            "alt": "Illustratie bij Situatie veiligstellen"
+          }
+        },
+        {
+          "id": "nazorg",
+          "title": "Nazorg",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/incident-en-herstel/nazorg.webp",
+            "alt": "Illustratie bij Nazorg"
+          }
+        },
+        {
+          "id": "evalueren",
+          "title": "Evalueren",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/incident-en-herstel/evalueren.webp",
+            "alt": "Illustratie bij Evalueren"
+          }
+        }
+      ]
+    },
+    {
+      "id": "veiligheidscultuur",
+      "name": "Veiligheidscultuur",
+      "statement": "Welk gedrag draagt bij aan een open veiligheidscultuur?",
+      "cards": [
+        {
+          "id": "voorbeeldgedrag",
+          "title": "Voorbeeldgedrag",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veiligheidscultuur/voorbeeldgedrag.webp",
+            "alt": "Illustratie bij Voorbeeldgedrag"
+          }
+        },
+        {
+          "id": "vertrouwen",
+          "title": "Vertrouwen",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veiligheidscultuur/vertrouwen.webp",
+            "alt": "Illustratie bij Vertrouwen"
+          }
+        },
+        {
+          "id": "feedback-geven",
+          "title": "Feedback geven",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veiligheidscultuur/feedback-geven.webp",
+            "alt": "Illustratie bij Feedback geven"
+          }
+        },
+        {
+          "id": "samen-verbeteren",
+          "title": "Samen verbeteren",
+          "fact": "Tijdelijke testkaart. Definitieve inhoud volgt uit de EVA-bronbestanden.",
+          "image": {
+            "src": "assets/cards/veiligheidscultuur/samen-verbeteren.webp",
+            "alt": "Illustratie bij Samen verbeteren"
           }
         }
       ]
