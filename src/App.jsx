@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import cards from "./data/cards.json";
 import { afbeeldingVoorKaart } from "./kaartAfbeeldingen";
 import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, allCards } from "./gameService";
@@ -30,11 +31,13 @@ function Card({ card, index }) {
   const original = afbeeldingVoorKaart(title, getQName(full));
   const path = original ? base + original.replace(/^\//, "") : base + (full.image?.src || "");
   const [src, setSrc] = useState(path);
+  const [hovered, setHovered] = useState(false);
   useEffect(() => setSrc(path), [path]);
   return (
-    <article className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`}>
+    <article className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
       <img src={src} alt={`${getQName(full)} - ${title}`} draggable="false"
         onError={() => { if (src !== placeholder) setSrc(placeholder); }} />
+      {hovered && createPortal(<div className="eva-card-preview" aria-hidden="true"><img src={src} alt="" /></div>, document.body)}
     </article>
   );
 }
@@ -213,7 +216,14 @@ export default function App() {
     <header><div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
       <div style={{ display:"flex", gap:12, flexWrap:"wrap", alignItems:"center" }}><strong>Beurt {game.state?.turnNumber || 1}</strong>{controls}</div>
     </header>
-    <aside><h2>Score</h2>{players.map(([id, p]) => <p key={id} className={game.state?.turnPlayerId === id ? "active" : ""}>{p.name}: {p.quartets || 0} kwartet(ten)</p>)}</aside>
+    <aside><h2>Score</h2>{players.map(([id, p]) => <p key={id} className={game.state?.turnPlayerId === id ? "active" : ""}>{p.name}: {p.quartets || 0} kwartet(ten)</p>)}
+      {game.meta?.status === "playing" && <section className="action eva-ask-panel"><h2>Vraag een kaart</h2>
+        <p>{pending.length ? "Bevestig eerst je kwartet." : canAsk ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
+        <label>Speler<select value={target} onChange={e => setTarget(e.target.value)}><option value="">Kies een speler</option>{players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}</select></label>
+        <label>Kaart<select value={cardId} onChange={e => setCardId(e.target.value)}><option value="">Kies een kaart</option>{sortedAvailable.map(c => <option key={c.id} value={c.id}>{getQName(c)} - {c.title}</option>)}</select></label>
+        <button disabled={busy || !canAsk || !target || !cardId} onClick={() => perform(() => askCard(gameId, target, cardId))}>Vraag kaart</button>
+      </section>}
+    </aside>
     <section className="play">
       {game.meta?.status === "finished" && <section><h2>Spel afgelopen</h2><p>Winnaar(s): {players.filter(([, p]) => (p.quartets || 0) === winnerScore).map(([, p]) => p.name).join(", ")}</p></section>}
       {pending.length > 0 && <section ref={pendingTop} className="action" style={{ border:"2px solid #0b7", padding:16, marginBottom:20, scrollMarginTop:16 }}>
@@ -237,13 +247,8 @@ export default function App() {
       </section>}
       <h2>Mijn kaarten ({hand.length})</h2><GroupedHand hand={hand} cardOrder={cardOrder} />
       <h2>Mijn verzamelde kwartetten</h2><ul>{Object.values(me?.completed || {}).length ? Object.values(me.completed).map((q, i) => <li key={i}>{q.name}</li>) : <li>Nog geen kwartetten.</li>}</ul>
-      {game.meta?.status === "playing" && <section className="action"><h2>Vraag een kaart</h2>
-        <p>{pending.length ? "Bevestig eerst je kwartet." : canAsk ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
-        <label>Speler<select value={target} onChange={e => setTarget(e.target.value)}><option value="">Kies een speler</option>{players.filter(([id]) => id !== player?.uid).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}</select></label>
-        <label>Kaart<select value={cardId} onChange={e => setCardId(e.target.value)}><option value="">Kies een kaart</option>{sortedAvailable.map(c => <option key={c.id} value={c.id}>{getQName(c)} - {c.title}</option>)}</select></label>
-        <button disabled={busy || !canAsk || !target || !cardId} onClick={() => perform(() => askCard(gameId, target, cardId))}>Vraag kaart</button>
-      </section>}
-      {warning}<h2>Spelverloop</h2><ul>{list(game.state?.log).slice(-8).reverse().map((text, i) => <li key={i}>{text}</li>)}</ul>
+
+      {warning}
     </section>{overlay}
   </main>;
 }
