@@ -122,3 +122,26 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
  .shell section::before,.hero::before {height:165px;padding-left:18px;font-size:clamp(17px,4vw,23px);background:linear-gradient(90deg,#fff125 0%,#fff125 48%,#80bbd0 48%,#80bbd0 100%);}
  .shell section::after,.hero::after {height:156px;width:52%;}
 }
+
+/* Speelbalk: hoofden volledig in beeld, onderlichamen mogen wegvallen. */
+.board header {
+  background:#005781;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.board header::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  right:0;
+  width:clamp(260px,27vw,440px);
+  height:100%;
+  background:linear-gradient(90deg,#00578100,#00578130),url("./assets/eva/personages-schoon.png") center top / 100% auto no-repeat;
+  opacity:.95;
+  pointer-events:none;
+}
+@media(max-width:800px) {
+ .board header::before {width:240px;opacity:.35;background-position:center top;}
+}
