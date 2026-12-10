@@ -284,11 +284,11 @@ export default function App() {
   const completedQuartets = players.reduce((sum, [, p]) => sum + Object.keys(p.completed || {}).length, 0);
   const myTurn = game.state?.turnPlayerId === player?.uid;
   const nextAction = pending.length
-    ? "Kies een stelling, bespreek deze samen en bevestig het kwartet."
+    ? "Kies en bespreek een stelling."
     : game.state?.activeStatement
-      ? "Bespreek samen de gekozen stelling."
+      ? "Bespreek de stelling."
       : myTurn
-        ? "Jij bent aan de beurt: kies een speler en een kaart."
+        ? "Kies een speler en kaart."
         : `Wacht op ${turnPlayer?.name || "de volgende speler"}.`;
   const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
 
@@ -296,12 +296,6 @@ export default function App() {
     <header><div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
       <div style={{ display:"flex", gap:12, flexWrap:"wrap", alignItems:"center" }}><strong>Beurt {game.state?.turnNumber || 1}</strong>{controls}</div>
     </header>
-    <section className="eva-game-status" aria-label="Spelstatus" aria-live="polite">
-      <div className="eva-status-stat"><span>Aan de beurt</span><strong>{turnPlayer?.name || "Onbekend"}{myTurn ? " (jij)" : ""}</strong></div>
-      <div className="eva-status-stat"><span>Kaarten op stapel</span><strong>{drawPileCount}</strong></div>
-      <div className="eva-status-stat"><span>Kwartetten verzameld</span><strong>{completedQuartets} / {totalQuartets}</strong></div>
-      <div className="eva-status-action"><span>Volgende actie</span><strong>{nextAction}</strong></div>
-    </section>
     <aside><h2>Score</h2>{players.map(([id, p]) => <p key={id} className={game.state?.turnPlayerId === id ? "active" : ""}>{p.name}: {p.quartets || 0} kwartet(ten)</p>)}
       {game.meta?.status === "playing" && <section className="action eva-ask-panel"><h2>Vraag een kaart</h2>
         <p>{pending.length ? "Bevestig eerst je kwartet." : canAsk ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
@@ -309,6 +303,12 @@ export default function App() {
         <label>Kaart<select value={cardId} onChange={e => setCardId(e.target.value)}><option value="">Kies een kaart</option>{sortedAvailable.map(c => <option key={c.id} value={c.id}>{getQName(c)} - {c.title}</option>)}</select></label>
         <button disabled={busy || !canAsk || !target || !cardId} onClick={() => perform(() => askCard(gameId, target, cardId))}>Vraag kaart</button>
       </section>}
+    <section className="eva-game-status" aria-label="Spelstatus" aria-live="polite">
+      <div className="eva-status-stat"><span>Beurt:</span><strong>{turnPlayer?.name || "Onbekend"}{myTurn ? " (jij)" : ""}</strong></div>
+      <div className="eva-status-stat"><span>Stapel:</span><strong>{drawPileCount}</strong></div>
+      <div className="eva-status-stat"><span>Kwartetten:</span><strong>{completedQuartets} / {totalQuartets}</strong></div>
+      <div className="eva-status-action"><span>Actie:</span><strong>{nextAction}</strong></div>
+    </section>
     </aside>
     <section className="play">
       {turnNotice && <div className="eva-turn-toast" role="status">Jij bent aan de beurt! Kies een speler en een kaart.</div>}

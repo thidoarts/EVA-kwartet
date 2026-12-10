@@ -215,3 +215,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 .eva-status-action {border-left:5px solid #f2d900;background:#fffde9;}
 @media(max-width:900px){.board .eva-game-status{grid-template-columns:repeat(3,minmax(0,1fr));}.eva-status-action{grid-column:1 / -1;}}
 @media(max-width:520px){.board .eva-game-status{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;}.eva-status-action{grid-column:1 / -1;}}
+
+/* Compacte status onder de kaartvraag, volledig binnen de linkerkolom. */
+.board aside .eva-game-status {display:flex;flex-direction:column;gap:3px;margin-top:16px;padding:10px 8px;background:#e8f6f9;border:1px solid #c1e0e9;border-left:4px solid #f2d900;border-radius:9px;min-width:0;}
+.board aside .eva-status-stat,.board aside .eva-status-action {display:flex;flex-direction:row;align-items:baseline;gap:5px;padding:2px 0;margin:0;border:0;border-radius:0;background:transparent;min-width:0;white-space:nowrap;}
+.board aside .eva-game-status span {font-size:12px;flex:0 0 auto;white-space:nowrap;}
+.board aside .eva-game-status strong {font-size:12px;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;}
+.board aside .eva-status-action {grid-column:auto;}
+@media(max-width:900px){.board aside .eva-game-status{display:flex;}}
+@media(max-width:520px){.board aside .eva-game-status{display:flex;padding:10px 8px;}}
