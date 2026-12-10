@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 
+import cards from "./data/cards.json";
+
 import { afbeeldingVoorKaart } from "./kaartAfbeeldingen";
 
 import {
@@ -22,26 +24,116 @@ const list = value =>
     ? value.filter(Boolean)
     : Object.values(value || {}).filter(Boolean);
 
+// Kwartetnamen en volgorde uit cards.json
+const quartets = cards.quartets || [];
+
+const quartetNames = Object.fromEntries(
+  quartets.map(q => [q.id, q.name])
+);
+
+const quartetOrder = Object.fromEntries(
+  quartets.map((q, index) => [q.id, index])
+);
+
+// Zoek de volledige kaartgegevens
+function getCardData(card) {
+  return allCards.find(c => c.id === card.id) || card;
+}
+
+// Bepaal bij welk kwartet een kaart hoort
+function getQuartetId(card) {
+  return card.quartetId || getCardData(card).quartetId;
+}
+
+// Bepaal de naam van het kwartet
+function getQuartetName(card) {
+  const id = getQuartetId(card);
+
+  return (
+    quartetNames[id] ||
+    card.quartetName ||
+    card.quartet ||
+    "Onbekend kwartet"
+  );
+}
+
+// Groepeer de handkaarten per kwartet
+function groupCards(hand) {
+  const groups = {};
+
+  hand.forEach(card => {
+    const id = getQuartetId(card);
+
+    if (!groups[id]) {
+      groups[id] = {
+        id,
+        name: getQuartetName(card),
+        cards: []
+      };
+    }
+
+    groups[id].cards.push(card);
+  });
+
+  return Object.values(groups).sort((a, b) => {
+    const orderA = quartetOrder[a.id] ?? 999;
+    const orderB = quartetOrder[b.id] ?? 999;
+
+    return orderA - orderB;
+  });
+}
+
 const rules = [
-  ["Kiezen", "Kies minimaal 8 thema's om mee te spelen."],
-  ["Delen", "Schud en verdeel de kaarten. Bij twee spelers krijgt ieder 6 kaarten en komt de rest op de trekstapel."],
-  ["Vragen", "Vraag een specifieke kaart aan een medespeler. Je moet zelf een kaart uit hetzelfde kwartet hebben."],
-  ["Beurt houden", "Heeft de ander de kaart? Dan krijg je die en mag je opnieuw vragen. Lees het feitje voor."],
-  ["Beurt doorgeven", "Heeft de ander de kaart niet? Dan is die speler aan de beurt. Met twee spelers trek je ook een kaart."],
-  ["Kwartet leggen", "Vier kaarten van hetzelfde thema vormen een kwartet."],
-  ["Bespreken", "Bespreek de stelling met elkaar. Bevestig daarna het kwartet om een punt te krijgen."],
-  ["Einde", "De speler met de meeste kwartetten wint."]
+  [
+    "Kiezen",
+    "Kies minimaal 8 thema's om mee te spelen."
+  ],
+  [
+    "Delen",
+    "Schud en verdeel de kaarten. Bij twee spelers krijgt ieder 6 kaarten en komt de rest op de trekstapel."
+  ],
+  [
+    "Vragen",
+    "Vraag een specifieke kaart aan een medespeler. Je moet zelf een kaart uit hetzelfde kwartet hebben."
+  ],
+  [
+    "Beurt houden",
+    "Heeft de ander de kaart? Dan krijg je die en mag je opnieuw vragen. Lees het feitje voor."
+  ],
+  [
+    "Beurt doorgeven",
+    "Heeft de ander de kaart niet? Dan is die speler aan de beurt. Met twee spelers trek je ook een kaart."
+  ],
+  [
+    "Kwartet leggen",
+    "Vier kaarten van hetzelfde thema vormen een kwartet."
+  ],
+  [
+    "Bespreken",
+    "Bespreek de stelling met elkaar. Bevestig daarna het kwartet om een punt te krijgen."
+  ],
+  [
+    "Einde",
+    "De speler met de meeste kwartetten wint."
+  ]
 ];
 
+// Originele EVA-kaart
 function Card({ card }) {
+  const fullCard = getCardData(card);
+
+  const title = fullCard.title || card.title;
+
+  const quartetName = getQuartetName(fullCard);
+
   const origineleAfbeelding = afbeeldingVoorKaart(
-    card.title,
-    card.quartetName || card.quartet
+    title,
+    quartetName
   );
 
   const path = origineleAfbeelding
     ? base + origineleAfbeelding.replace(/^\//, "")
-    : base + (card.image?.src || "");
+    : base + (fullCard.image?.src || "");
 
   const [src, setSrc] = useState(path);
 
@@ -51,22 +143,13 @@ function Card({ card }) {
 
   return (
     <article
-      className="card"
-      style={{
-        padding: 0,
-        overflow: "hidden",
-        background: "white"
-      }}
+      className="eva-original-card"
+      title={`${quartetName} - ${title}`}
     >
       <img
         src={src}
-        alt={card.title}
-        style={{
-          width: "100%",
-          height: "auto",
-          display: "block",
-          objectFit: "contain"
-        }}
+        alt={`${quartetName} - ${title}`}
+        draggable="false"
         onError={() => {
           if (src !== placeholder) {
             setSrc(placeholder);
@@ -77,6 +160,165 @@ function Card({ card }) {
   );
 }
 
+// Kaarten per kwartet weergeven
+function GroupedHand({ hand }) {
+  const groups = groupCards(hand);
+
+  if (!hand.length) {
+    return <p>Geen kaarten in je hand.</p>;
+  }
+
+  return (
+    <div className="eva-quartet-groups">
+      {groups.map(group => (
+        <section
+          className="eva-quartet-group"
+          key={group.id}
+        >
+          <div className="eva-quartet-heading">
+            <h3>{group.name}</h3>
+
+            <span>
+              {group.cards.length} van 4
+            </span>
+          </div>
+
+          <div className="eva-card-stack">
+            {group.cards.map(card => (
+              <Card
+                key={card.id}
+                card={card}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// Styling voor de nieuwe kaartweergave
+function CardStyles() {
+  return (
+    <style>{`
+      .eva-quartet-groups {
+        display: grid;
+        grid-template-columns:
+          repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        gap: 24px;
+        margin-bottom: 30px;
+        align-items: start;
+      }
+
+      .eva-quartet-group {
+        background: #f4f7fa;
+        border: 1px solid #dce5ec;
+        border-radius: 14px;
+        padding: 14px;
+        min-width: 0;
+      }
+
+      .eva-quartet-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .eva-quartet-heading h3 {
+        margin: 0;
+        font-size: 16px;
+        color: #164b73;
+      }
+
+      .eva-quartet-heading span {
+        background: #dcecf6;
+        color: #164b73;
+        border-radius: 20px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+
+      .eva-card-stack {
+        display: flex;
+        align-items: flex-start;
+        padding: 8px 0 16px;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      .eva-original-card {
+        position: relative;
+        flex: 0 0 56%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        background: white;
+        border-radius: 9px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: pointer;
+      }
+
+      .eva-original-card + .eva-original-card {
+        margin-left: -32%;
+      }
+
+      .eva-original-card:nth-child(1) {
+        z-index: 1;
+      }
+
+      .eva-original-card:nth-child(2) {
+        z-index: 2;
+      }
+
+      .eva-original-card:nth-child(3) {
+        z-index: 3;
+      }
+
+      .eva-original-card:nth-child(4) {
+        z-index: 4;
+      }
+
+      .eva-original-card:hover {
+        z-index: 20;
+        transform: translateY(-8px) scale(1.04);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      }
+
+      .eva-original-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 9px;
+        object-fit: contain;
+      }
+
+      @media (max-width: 600px) {
+        .eva-quartet-groups {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .eva-original-card {
+          flex-basis: 56%;
+        }
+
+        .eva-original-card + .eva-original-card {
+          margin-left: -32%;
+        }
+      }
+    `}</style>
+  );
+}
+
+// Spelregels
 function Rules({ close }) {
   useEffect(() => {
     const key = e => {
@@ -129,12 +371,15 @@ function Rules({ close }) {
           ))}
         </ol>
 
-        <button onClick={close}>Sluiten</button>
+        <button onClick={close}>
+          Sluiten
+        </button>
       </section>
     </div>
   );
 }
 
+// Hoofdapplicatie
 export default function App() {
   const saved = (() => {
     try {
@@ -147,13 +392,23 @@ export default function App() {
   })();
 
   const [name, setName] = useState(saved?.name || "");
+
   const [joinCode, setJoinCode] = useState("");
-  const [gameId, setGameId] = useState(saved?.gameId || "");
+
+  const [gameId, setGameId] = useState(
+    saved?.gameId || ""
+  );
+
   const [game, setGame] = useState(null);
+
   const [error, setError] = useState("");
+
   const [rulesOpen, setRulesOpen] = useState(false);
+
   const [target, setTarget] = useState("");
+
   const [cardId, setCardId] = useState("");
+
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -170,6 +425,7 @@ export default function App() {
     try {
       setBusy(true);
       setError("");
+
       await action();
     } catch (e) {
       setError(e.message || String(e));
@@ -197,7 +453,10 @@ export default function App() {
       </button>
 
       {gameId && (
-        <button type="button" onClick={leave}>
+        <button
+          type="button"
+          onClick={leave}
+        >
           Verlaat spel
         </button>
       )}
@@ -214,6 +473,7 @@ export default function App() {
     </p>
   );
 
+  // Startscherm
   if (!gameId) {
     return (
       <main className="shell">
@@ -226,14 +486,19 @@ export default function App() {
 
           <label>
             Jouw naam
+
             <input
               value={name}
-              onChange={e => setName(e.target.value)}
+              onChange={e =>
+                setName(e.target.value)
+              }
             />
           </label>
 
           <button
-            disabled={busy || name.trim().length < 2}
+            disabled={
+              busy || name.trim().length < 2
+            }
             onClick={() =>
               perform(async () =>
                 setGameId(await createGame(name))
@@ -247,10 +512,13 @@ export default function App() {
 
           <label>
             Spelcode
+
             <input
               value={joinCode}
               onChange={e =>
-                setJoinCode(e.target.value.toUpperCase())
+                setJoinCode(
+                  e.target.value.toUpperCase()
+                )
               }
             />
           </label>
@@ -263,7 +531,9 @@ export default function App() {
             }
             onClick={() =>
               perform(async () =>
-                setGameId(await joinGame(joinCode, name))
+                setGameId(
+                  await joinGame(joinCode, name)
+                )
               )
             }
           >
@@ -279,10 +549,12 @@ export default function App() {
     );
   }
 
+  // Spel laden
   if (!game) {
     return (
       <main className="shell">
         <p>Spel laden...</p>
+
         {controls}
         {warning}
         {overlay}
@@ -292,7 +564,9 @@ export default function App() {
 
   const player = saved;
 
-  const players = Object.entries(game.players || {});
+  const players = Object.entries(
+    game.players || {}
+  );
 
   const me = game.players?.[player?.uid];
 
@@ -307,6 +581,8 @@ export default function App() {
     game.state?.turnPlayerId === player?.uid &&
     pending.length === 0;
 
+  // Alleen kaarten die volgens de spelregels
+  // gevraagd mogen worden
   const available = allCards.filter(
     c =>
       !hand.some(h => h.id === c.id) &&
@@ -314,11 +590,34 @@ export default function App() {
         h =>
           (
             h.quartetId ||
-            allCards.find(x => x.id === h.id)?.quartetId
+            allCards.find(
+              x => x.id === h.id
+            )?.quartetId
           ) === c.quartetId
       )
   );
 
+  // Sorteer de keuzelijst op kwartet en kaartnaam
+  const sortedAvailable = [...available].sort(
+    (a, b) => {
+      const orderA =
+        quartetOrder[a.quartetId] ?? 999;
+
+      const orderB =
+        quartetOrder[b.quartetId] ?? 999;
+
+      if (orderA !== orderB) {
+        return orderA - orderB;
+      }
+
+      return a.title.localeCompare(
+        b.title,
+        "nl"
+      );
+    }
+  );
+
+  // Lobby
   if (game.meta?.status === "waiting") {
     return (
       <main className="shell">
@@ -344,9 +643,13 @@ export default function App() {
 
           {game.meta.hostId === player?.uid && (
             <button
-              disabled={busy || players.length < 2}
+              disabled={
+                busy || players.length < 2
+              }
               onClick={() =>
-                perform(() => startGame(gameId))
+                perform(() =>
+                  startGame(gameId)
+                )
               }
             >
               Start spel
@@ -364,15 +667,23 @@ export default function App() {
 
   const winnerScore = Math.max(
     0,
-    ...players.map(([, p]) => p.quartets || 0)
+    ...players.map(
+      ([, p]) => p.quartets || 0
+    )
   );
 
+  // Speelscherm
   return (
     <main className="board">
+      <CardStyles />
+
       <header>
         <div>
           <h1>EVA-Kwartet</h1>
-          <span>Spel {gameId}</span>
+
+          <span>
+            Spel {gameId}
+          </span>
         </div>
 
         <div
@@ -409,6 +720,7 @@ export default function App() {
       </aside>
 
       <section className="play">
+
         {game.meta?.status === "finished" && (
           <section>
             <h2>Spel afgelopen</h2>
@@ -455,7 +767,10 @@ export default function App() {
                   disabled={busy}
                   onClick={() =>
                     perform(() =>
-                      confirmQuartet(gameId, qid)
+                      confirmQuartet(
+                        gameId,
+                        qid
+                      )
                     )
                   }
                 >
@@ -466,29 +781,39 @@ export default function App() {
           </section>
         )}
 
-        <h2>Mijn kaarten ({hand.length})</h2>
+        {/* Kaarten gegroepeerd per kwartet */}
 
-        <div className="cards">
-          {hand.length ? (
-            hand.map(c => (
-              <Card key={c.id} card={c} />
-            ))
-          ) : (
-            <p>Geen kaarten in je hand.</p>
-          )}
-        </div>
+        <h2>
+          Mijn kaarten ({hand.length})
+        </h2>
 
-        <h2>Mijn verzamelde kwartetten</h2>
+        <GroupedHand hand={hand} />
+
+        {/* Verzamelde kwartetten */}
+
+        <h2>
+          Mijn verzamelde kwartetten
+        </h2>
 
         <ul>
-          {Object.values(me?.completed || {}).length ? (
-            Object.values(me.completed).map((q, i) => (
-              <li key={i}>{q.name}</li>
+          {Object.values(
+            me?.completed || {}
+          ).length ? (
+            Object.values(
+              me.completed
+            ).map((q, i) => (
+              <li key={i}>
+                {q.name}
+              </li>
             ))
           ) : (
-            <li>Nog geen kwartetten.</li>
+            <li>
+              Nog geen kwartetten.
+            </li>
           )}
         </ul>
+
+        {/* Kaart vragen */}
 
         {game.meta?.status === "playing" && (
           <section className="action">
@@ -517,10 +842,14 @@ export default function App() {
 
                 {players
                   .filter(
-                    ([id]) => id !== player?.uid
+                    ([id]) =>
+                      id !== player?.uid
                   )
                   .map(([id, p]) => (
-                    <option key={id} value={id}>
+                    <option
+                      key={id}
+                      value={id}
+                    >
                       {p.name}
                     </option>
                   ))}
@@ -540,8 +869,13 @@ export default function App() {
                   Kies een kaart
                 </option>
 
-                {available.map(c => (
-                  <option key={c.id} value={c.id}>
+                {sortedAvailable.map(c => (
+                  <option
+                    key={c.id}
+                    value={c.id}
+                  >
+                    {getQuartetName(c)}
+                    {" - "}
                     {c.title}
                   </option>
                 ))}
@@ -557,7 +891,11 @@ export default function App() {
               }
               onClick={() =>
                 perform(() =>
-                  askCard(gameId, target, cardId)
+                  askCard(
+                    gameId,
+                    target,
+                    cardId
+                  )
                 )
               }
             >
@@ -575,9 +913,12 @@ export default function App() {
             .slice(-8)
             .reverse()
             .map((text, i) => (
-              <li key={i}>{text}</li>
+              <li key={i}>
+                {text}
+              </li>
             ))}
         </ul>
+
       </section>
 
       {overlay}
