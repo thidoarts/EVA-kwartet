@@ -260,11 +260,16 @@ export default function App() {
   if (game.meta?.status === "waiting") return <main className="shell"><section>
     <h1>Lobby {gameId}</h1><p>Deel deze spelcode met de andere spelers.</p><code>{gameId}</code>
     <h2>Spelers</h2><ul>{players.map(([id, p]) => <li key={id}>{p.name}{p.isHost ? " (host)" : ""}</li>)}</ul>
+    <div className="eva-lobby-actions">
+    {players.length >= 6 && <p>De lobby is vol (maximaal 6 spelers).</p>}
+    {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2 || players.length > 6 || selectedQuartets.length < 8} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
+    {controls}
+    </div>
     {isHost && <section className="eva-set-picker"><h2>Welke kwartetten doen mee?</h2>
       <p><strong>{selectedQuartets.length} kwartetten geselecteerd.</strong> De 8 basiskwartetten doen altijd mee. Uitbreidingen zijn optioneel.</p>
       {!isHost && <p>De host bepaalt welke kwartetten meedoen.</p>}
       {quartetGroups.map(group => <div className="eva-set-group" key={group.id}>
-        <div className="eva-set-group-title"><h3>{group.name}{group.id === "basis" ? " (verplicht)" : " (optioneel)"}</h3>
+        <div className="eva-set-group-title"><h3>{group.name.replace(/^(Uitbreidingsset)\s+1(?=\s|$)/i, "$1")}{group.id === "basis" ? " (verplicht)" : " (optioneel)"}</h3>
           {isHost && group.id !== "basis" && <button type="button" disabled={busy} onClick={() => toggleGroup(group)}>{group.quartets.every(q => selectedQuartets.includes(q.id)) ? "Hele set uitzetten" : "Hele set aanzetten"}</button>}
         </div>
         <div className="eva-set-options">{group.quartets.map(q => <label key={q.id}>
@@ -272,9 +277,7 @@ export default function App() {
         </label>)}</div>
       </div>)}
     </section>}
-    {players.length >= 6 && <p>De lobby is vol (maximaal 6 spelers).</p>}
-    {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2 || players.length > 6 || selectedQuartets.length < 8} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
-    {controls}{warning}</section>{overlay}</main>;
+    {warning}</section>{overlay}</main>;
 
   const receivedCard = newCards.length ? hand.find(c => c.id === newCards[0]) : null;
   const acquisition = receivedCard?.id === me?.lastAcquisition?.cardId ? me.lastAcquisition : null;
@@ -284,11 +287,11 @@ export default function App() {
   const completedQuartets = players.reduce((sum, [, p]) => sum + Object.keys(p.completed || {}).length, 0);
   const myTurn = game.state?.turnPlayerId === player?.uid;
   const nextAction = pending.length
-    ? "Kies en bespreek een stelling."
+    ? "Kies een stelling, bespreek deze samen en bevestig het kwartet."
     : game.state?.activeStatement
-      ? "Bespreek de stelling."
+      ? "Bespreek samen de gekozen stelling."
       : myTurn
-        ? "Kies een speler en kaart."
+        ? "Jij bent aan de beurt: kies een speler en een kaart."
         : `Wacht op ${turnPlayer?.name || "de volgende speler"}.`;
   const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
 
