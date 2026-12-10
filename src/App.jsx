@@ -119,6 +119,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [cardOrder, setCardOrder] = useState([]);
   const [newCards, setNewCards] = useState([]);
+  const [hiddenStatement, setHiddenStatement] = useState(null);
   const [turnNotice, setTurnNotice] = useState(false);
   const [missNotice, setMissNotice] = useState(null);
   const lastResultSeen = useRef(null);
@@ -263,7 +264,8 @@ export default function App() {
       {turnNotice && <div className="eva-turn-toast" role="status">Jij bent aan de beurt! Kies een speler en een kaart.</div>}
       {missNotice && <div className="eva-miss-toast" role="status">{missNotice}</div>}
       {game.meta?.status === "finished" && <section><h2>Spel afgelopen</h2><p>Winnaar(s): {players.filter(([, p]) => (p.quartets || 0) === winnerScore).map(([, p]) => p.name).join(", ")}</p></section>}
-      {game.state?.activeStatement && <section className="eva-shared-statement" role="status" aria-live="polite"><h2>Stelling voor alle spelers</h2><p><strong>{game.state.activeStatement.playerName}</strong> bespreekt kwartet <strong>{game.state.activeStatement.quartetName}</strong>.</p><h3>{game.state.activeStatement.title}</h3><p>{game.state.activeStatement.text}</p><p>Bespreek deze stelling samen. De speler met het kwartet bevestigt daarna.</p></section>}
+      {game.state?.activeStatement && hiddenStatement !== `${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}` && createPortal(<div className="eva-statement-backdrop"><section className="eva-shared-statement" role="status" aria-live="polite"><h2>Stelling voor alle spelers</h2><p><strong>{game.state.activeStatement.playerName}</strong> bespreekt kwartet <strong>{game.state.activeStatement.quartetName}</strong>.</p><h3>{game.state.activeStatement.title}</h3><p>{game.state.activeStatement.text}</p><p>Bespreek deze stelling samen. De speler met het kwartet bevestigt daarna.</p><button type="button" onClick={() => setHiddenStatement(`${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}`)}>Sluiten</button></section></div>, document.body)}
+      {game.state?.activeStatement && hiddenStatement === `${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}` && <button className="eva-reopen-statement" onClick={() => setHiddenStatement(null)}>Bekijk gekozen stelling</button>}
       {pending.length > 0 && <section ref={pendingTop} className="action" style={{ border:"2px solid #0b7", padding:16, marginBottom:20, scrollMarginTop:16 }}>
         <h2>Kwartet! Kies een stelling</h2><p>Kies een van de vier originele stellingen, bespreek deze met elkaar en bevestig daarna het kwartet.</p>
         {pending.map(([qid, q]) => {
