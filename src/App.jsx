@@ -59,7 +59,7 @@ function GroupedHand({ hand, cardOrder }) {
     <div className="eva-quartet-groups">
       {ordered.map(group => (
         <section className="eva-quartet-group" key={group.id}>
-          <div className="eva-quartet-heading"><h3>{group.name}</h3><span>{group.cards.length} van 4</span></div>
+          <div className="eva-quartet-heading"><h3>{group.name}</h3></div>
           <div className="eva-card-stack">
             {[...group.cards]
               .sort((a, b) => (cardOrder.indexOf(a.id) < 0 ? 999 : cardOrder.indexOf(a.id)) -
