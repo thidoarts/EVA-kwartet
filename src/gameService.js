@@ -69,16 +69,27 @@ export async function joinGame(value, name) {
   const user = await ensureAuth();
   const uid = user?.uid || crypto.randomUUID();
   const newPlayer = { name: name.trim(), joinedAt: now(), isHost: false, quartets: 0, hand: [] };
-  await changeGame(id, game => {
+  // Join via the player's own path: Firebase rules may reject a transaction on the entire game.
+  if (configured) {
+    const snap = await get(ref(db, `games/${id}`));
+    if (!snap.exists()) throw Error("Spel niet gevonden. Controleer de spelcode.");
+    const game = snap.val();
     if (game.meta?.status !== "waiting") throw Error("Dit spel is al begonnen.");
-    const normalized = name.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL");
-    if (Object.entries(game.players || {}).some(([otherId, p]) => otherId !== uid && p.name.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL") === normalized)) {
+    const normalize = value => value.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL");
+    if (Object.entries(game.players || {}).some(([otherId, p]) => otherId !== uid && normalize(p.name) === normalize(name)))
       throw Error("Deze naam is al gekozen. Kies een andere naam.");
-    }
-    game.players ||= {};
+    await set(ref(db, `games/${id}/players/${uid}`), newPlayer);
+  } else {
+    const games = readLocal();
+    const game = games[id];
+    if (!game) throw Error("Spel niet gevonden in deze browser.");
+    if (game.meta.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    const normalize = value => value.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL");
+    if (Object.entries(game.players || {}).some(([otherId, p]) => otherId !== uid && normalize(p.name) === normalize(name)))
+      throw Error("Deze naam is al gekozen. Kies een andere naam.");
     game.players[uid] = newPlayer;
-    return game;
-  });
+    writeLocal(games);
+  }
   localStorage.setItem("eva-player", JSON.stringify({ uid, name: name.trim(), gameId: id }));
   return id;
 }
