@@ -172,13 +172,18 @@ export async function askCard(id, targetId, requestedCardId) {
     if (found >= 0) {
       const [transferred] = targetHand.splice(found, 1);
       ownHand.push(transferred);
+      game.players[player.uid].lastAcquisition = { cardId: transferred.id, type: "asked", from: targetName };
       game.players[player.uid].hand = ownHand;
       game.players[targetId].hand = targetHand;
       log.push(`${player.name} kreeg ${card.title} van ${targetName} en mag opnieuw vragen.`);
     } else {
       if (Object.keys(game.players).length === 2) {
         const pile = toList(game.state.drawPile);
-        if (pile.length) ownHand.push(pile.shift());
+        if (pile.length) {
+          const drawn = pile.shift();
+          ownHand.push(drawn);
+          game.players[player.uid].lastAcquisition = { cardId: drawn.id, type: "drawn" };
+        }
         game.players[player.uid].hand = ownHand;
         game.state.drawPile = pile;
       }

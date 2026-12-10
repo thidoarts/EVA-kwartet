@@ -215,6 +215,7 @@ export default function App() {
     {controls}{warning}</section>{overlay}</main>;
 
   const receivedCard = newCards.length ? hand.find(c => c.id === newCards[0]) : null;
+  const acquisition = receivedCard?.id === me?.lastAcquisition?.cardId ? me.lastAcquisition : null;
   const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
 
   return <main className="board"><CardStyles />
@@ -256,7 +257,9 @@ export default function App() {
       {warning}
     </section>{overlay}
     {receivedCard && createPortal(<div className="eva-received-backdrop" role="dialog" aria-modal="true" aria-label="Nieuwe kaart ontvangen"><div className="eva-received-dialog">
-      <h2>Je hebt een nieuwe kaart ontvangen!</h2><p>Klik op de kaart om deze aan je hand toe te voegen.</p>
+      <h2>{acquisition?.type === "asked" ? "Goed gevraagd!" : acquisition?.type === "drawn" ? "Helaas, je had het fout!" : "Je hebt een nieuwe kaart ontvangen!"}</h2>
+      <p className="eva-received-result">{acquisition?.type === "asked" ? `Je hebt de gevraagde kaart gekregen van ${acquisition.from}. Je mag opnieuw vragen.` : acquisition?.type === "drawn" ? "De gevraagde kaart was er niet. Je hebt een nieuwe kaart van de stapel getrokken. Je beurt is voorbij." : "Je hebt een kaart ontvangen."}</p>
+      <p>Klik op de kaart om deze aan je hand toe te voegen.</p>
       <button className="eva-received-card" onClick={() => setNewCards(old => old.slice(1))} aria-label="Voeg kaart toe aan mijn hand">
         <img src={(() => { const full = getFull(receivedCard); const original = afbeeldingVoorKaart(full.title || receivedCard.title, getQName(full)); return original ? base + original.replace(/^\//, "") : base + (full.image?.src || ""); })()} alt={getFull(receivedCard).title} />
       </button><p className="eva-received-hint">Klik op de kaart om hem in je deck te steken</p>
