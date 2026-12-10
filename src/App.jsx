@@ -272,7 +272,8 @@ export default function App() {
         </label>)}</div>
       </div>)}
     </section>}
-    {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2 || selectedQuartets.length < 8} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
+    {players.length >= 6 && <p>De lobby is vol (maximaal 6 spelers).</p>}
+    {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2 || players.length > 6 || selectedQuartets.length < 8} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
     {controls}{warning}</section>{overlay}</main>;
 
   const receivedCard = newCards.length ? hand.find(c => c.id === newCards[0]) : null;

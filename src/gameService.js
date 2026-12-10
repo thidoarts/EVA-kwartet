@@ -75,11 +75,13 @@ export async function joinGame(value, name) {
     const snap = await get(ref(db, `games/${id}`));
     if (!snap.exists()) throw Error("Spel niet gevonden. Controleer de spelcode.");
     if (snap.val().meta?.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    if (Object.keys(snap.val().players || {}).length >= 6 && !snap.val().players?.[uid]) throw Error("Het spel is vol (maximaal 6 spelers).");
     await set(ref(db, `games/${id}/players/${uid}`), newPlayer);
   } else {
     const games = readLocal();
     if (!games[id]) throw Error("Spel niet gevonden in deze browser.");
     if (games[id].meta.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    if (Object.keys(games[id].players || {}).length >= 6 && !games[id].players[uid]) throw Error("Het spel is vol (maximaal 6 spelers).");
     games[id].players[uid] = newPlayer;
     writeLocal(games);
   }
@@ -133,6 +135,30 @@ export async function configureQuartets(id, selectedIds) {
   });
 }
 
+export function validateCardIntegrity(game) {
+  if (!game || game.meta?.status === "waiting") return {ok:true, count:0};
+  const activeIds = game.meta.selectedQuartetIds || basicQuartetIds;
+  const expected = allCards.filter(c => activeIds.includes(c.quartetId));
+  const expectedIds = new Set(expected.map(c => c.id));
+  const locations = new Map();
+  const add = (id, location) => {
+    if (!expectedIds.has(id)) throw Error(`Kaartintegriteit: onbekende of inactieve kaart ${id} (${location}).`);
+    if (locations.has(id)) throw Error(`Kaartintegriteit: kaart ${id} dubbel (${locations.get(id)} en ${location}).`);
+    locations.set(id,location);
+  };
+  toList(game.state?.drawPile).forEach(c => add(c.id,"stapel"));
+  for (const [uid,player] of Object.entries(game.players || {})) {
+    toList(player.hand).forEach(c => add(c.id,`hand ${uid}`));
+    for (const qid of Object.keys(player.completed || {})) {
+      const quartet = cards.quartets.find(q => q.id === qid);
+      if (!quartet) throw Error(`Kaartintegriteit: onbekend voltooid kwartet ${qid}.`);
+      quartet.cards.forEach(c => add(c.id,`voltooid ${uid}`));
+    }
+  }
+  if (locations.size !== expectedIds.size) throw Error(`Kaartintegriteit: ${expectedIds.size-locations.size} kaarten ontbreken.`);
+  return {ok:true,count:locations.size};
+}
+
 export async function startGame(id) {
   const player = currentPlayer(id);
   return changeGame(id, game => {
@@ -140,6 +166,7 @@ export async function startGame(id) {
     if (game.meta.status !== "waiting") throw Error("Het spel is al gestart.");
     const ids = Object.keys(game.players || {}).sort((a, b) => game.players[a].joinedAt - game.players[b].joinedAt);
     if (ids.length < 2) throw Error("Er zijn minimaal twee spelers nodig.");
+    if (ids.length > 6) throw Error("Er mogen maximaal 6 spelers meedoen.");
     if (basicQuartetIds.length !== 8) throw Error("De 8 basiskwartetten zijn niet correct gekoppeld aan cards.json.");
     const selected = game.meta.selectedQuartetIds || basicQuartetIds;
     const baseIds = basicQuartetIds;
@@ -147,14 +174,16 @@ export async function startGame(id) {
     if (selected.length < 8) throw Error("Selecteer minimaal 8 kwartetten.");
     const deck = shuffle(allCards.filter(c => selected.includes(c.quartetId)));
     ids.forEach(uid => { game.players[uid].hand = []; });
-    const dealTotal = ids.length * 6;
-    if (deck.length < dealTotal) throw Error("Niet genoeg kaarten om elke speler zes kaarten te geven.");
+    const cardsPerPlayer = ids.length === 6 ? 4 : ids.length === 5 ? 5 : 6;
+    const dealTotal = ids.length * cardsPerPlayer;
+    if (deck.length < dealTotal) throw Error(`Niet genoeg kaarten om elke speler ${cardsPerPlayer} kaarten te geven.`);
     deck.slice(0, dealTotal).forEach((card, index) => {
       game.players[ids[index % ids.length]].hand.push(card);
     });
     game.state = { turnPlayerId: ids[Math.floor(Math.random() * ids.length)], turnNumber: 1, log: [], drawPile: deck.slice(dealTotal) };
     game.meta.status = "playing";
     ids.forEach(uid => detectQuartets(game, uid));
+    validateCardIntegrity(game);
     return game;
   });
 }
@@ -215,6 +244,7 @@ export async function confirmQuartet(id, quartetId) {
     detectQuartets(game, player.uid);
     const total = Object.values(game.players).reduce((n, entry) => n + Object.keys(entry.completed || {}).length, 0);
     if (total === (game.meta.selectedQuartetIds || basicQuartetIds).length) game.meta.status = "finished";
+    validateCardIntegrity(game);
     return game;
   });
 }
@@ -265,6 +295,7 @@ export async function askCard(id, targetId, requestedCardId) {
     }
     game.state.log = log.slice(-20);
     detectQuartets(game, player.uid);
+    validateCardIntegrity(game);
     return game;
   });
 }
