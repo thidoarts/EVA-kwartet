@@ -61,3 +61,28 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 /* Illustratie van de onderzijde als subtiel watermerk in het speelveld. */
 .play {position:relative;isolation:isolate;}
 .play::after {content:"";position:absolute;z-index:-1;right:18px;bottom:20px;width:min(340px,38%);height:230px;background:url("./assets/eva/veiligheid-voorop.png") center/contain no-repeat;opacity:.13;pointer-events:none;}
+/* Tekst op de illustratie vervangen door de tekst van de kaartachterkant. */
+.shell section::before,.hero::before {
+  content:"Kwartet\A over veiligheid";
+  white-space:pre-line;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding:25px 36px;
+  height:230px;
+  background:#80bbd0 url("./assets/eva/personages.png") right bottom/auto 90% no-repeat;
+  color:#005781;
+  font-size:clamp(23px,3vw,37px);
+  font-weight:800;
+  line-height:1.16;
+  letter-spacing:-.025em;
+  text-shadow:2px 2px 0 #fff125,-2px -2px 0 #fff125,3px -2px 0 #fff125,-3px 3px 0 #fff125;
+}
+.board header {
+  background:linear-gradient(90deg,#005781 0%,#005781 56%,#00578144 100%),url("./assets/eva/personages.png") right bottom/auto 125% no-repeat,#005781;
+}
+@media(max-width:700px) {
+ .shell section::before,.hero::before {height:150px;padding:15px 18px;font-size:23px;background-size:auto 83%;}
+ .board header {background:linear-gradient(90deg,#005781 0%,#005781cc 100%),url("./assets/eva/personages.png") right bottom/auto 100% no-repeat,#005781;}
+}
