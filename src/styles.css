@@ -196,3 +196,10 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 .eva-statement-backdrop {position:fixed;inset:0;z-index:2800;background:#003e62bd;display:flex;align-items:center;justify-content:center;padding:20px}
 .eva-statement-backdrop .eva-shared-statement {width:min(680px,100%);max-height:calc(100vh - 40px);overflow:auto;margin:0;background:white;border:5px solid #fff125;border-radius:18px;box-shadow:0 20px 60px #001d3580;padding:clamp(20px,4vw,36px)}
 .eva-reopen-statement {margin:12px 0;background:#fff125;color:#003e62;border:2px solid #005781}
+
+/* De grote lobbyheader hoort uitsluitend bij het buitenste scherm. */
+.shell .eva-set-picker::before,.shell .eva-set-picker::after,
+.shell .eva-set-group::before,.shell .eva-set-group::after {content:none !important;display:none !important;background:none !important;}
+.shell .eva-set-picker {margin:18px 0;padding:18px;border:1px solid #a5d0dd;border-radius:12px;overflow:visible;background:#eef8fa;box-shadow:none;}
+.shell .eva-set-picker h2 {margin-top:0;}
+.shell .eva-set-group {border-top:1px solid #c2dfe7;overflow:visible;}

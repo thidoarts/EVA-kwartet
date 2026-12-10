@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import cards from "./data/cards.json";
 import { afbeeldingVoorKaart } from "./kaartAfbeeldingen";
-import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, configureQuartets, quartetGroups, allCards } from "./gameService";
+import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, configureQuartets, quartetGroups, basicQuartetIds, allCards } from "./gameService";
 
 const base = import.meta.env.BASE_URL;
 const placeholder = base + "assets/cards/placeholders/default-card.svg";
@@ -233,16 +233,16 @@ export default function App() {
   if (!game) return <main className="shell"><p>Spel laden...</p>{controls}{warning}{overlay}</main>;
 
   const canAsk = game.meta?.status === "playing" && game.state?.turnPlayerId === player?.uid && pending.length === 0;
-  const selectedQuartetSet = new Set(game.meta?.selectedQuartetIds || quartets.slice(0,8).map(q => q.id));
+  const selectedQuartetSet = new Set(game.meta?.selectedQuartetIds || basicQuartetIds);
   const available = allCards.filter(c => selectedQuartetSet.has(c.quartetId) && !hand.some(h => h.id === c.id) && hand.some(h => getQid(h) === c.quartetId));
   const sortedAvailable = [...available].sort((a, b) =>
     (quartetById[a.quartetId]?.order ?? 999) - (quartetById[b.quartetId]?.order ?? 999) || a.title.localeCompare(b.title, "nl")
   );
 
-  const selectedQuartets = game.meta?.selectedQuartetIds || quartets.slice(0,8).map(q => q.id);
+  const selectedQuartets = game.meta?.selectedQuartetIds || basicQuartetIds;
   const isHost = game.meta?.hostId === player?.uid;
   const toggleQuartet = qid => {
-    if (quartets.slice(0, 8).some(q => q.id === qid)) return;
+    if (basicQuartetIds.includes(qid)) return;
     const next = selectedQuartets.includes(qid) ? selectedQuartets.filter(id => id !== qid) : [...selectedQuartets,qid];
     if (next.length < 8) { setError("Minimaal 8 kwartetten moeten meedoen."); return; }
     perform(() => configureQuartets(gameId,next));
@@ -259,7 +259,7 @@ export default function App() {
   if (game.meta?.status === "waiting") return <main className="shell"><section>
     <h1>Lobby {gameId}</h1><p>Deel deze spelcode met de andere spelers.</p><code>{gameId}</code>
     <h2>Spelers</h2><ul>{players.map(([id, p]) => <li key={id}>{p.name}{p.isHost ? " (host)" : ""}</li>)}</ul>
-    <section className="eva-set-picker"><h2>Welke kwartetten doen mee?</h2>
+    {isHost && <section className="eva-set-picker"><h2>Welke kwartetten doen mee?</h2>
       <p><strong>{selectedQuartets.length} kwartetten geselecteerd.</strong> De 8 basiskwartetten doen altijd mee. Uitbreidingen zijn optioneel.</p>
       {!isHost && <p>De host bepaalt welke kwartetten meedoen.</p>}
       {quartetGroups.map(group => <div className="eva-set-group" key={group.id}>
@@ -270,7 +270,7 @@ export default function App() {
           <input type="checkbox" checked={selectedQuartets.includes(q.id)} disabled={!isHost || busy || group.id === "basis"} onChange={() => toggleQuartet(q.id)} /> {q.name}
         </label>)}</div>
       </div>)}
-    </section>
+    </section>}
     {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2 || selectedQuartets.length < 8} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
     {controls}{warning}</section>{overlay}</main>;
 

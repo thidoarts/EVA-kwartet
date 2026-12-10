@@ -93,10 +93,20 @@ export function subscribe(id, callback, onError) {
   window.addEventListener("eva-local-update", notify);
   return () => window.removeEventListener("eva-local-update", notify);
 }
+// De indeling volgt de ster (+) op de originele kaartillustraties.
+// Koppel op kwartettitel, nooit op positie in cards.json.
+const BASIC_TITLES = [
+  "Sociaal veilige werkomgeving", "Integrale beveiliging", "Werken volgens afspraken",
+  "Veiligheid bij RWS", "Houding & gedrag", "Arbeidsveiligheid & verantwoordelijkheid",
+  "Persoonlijke veiligheid", "Vitaliteit"
+];
+const normalizeQuartet = name => String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+const basicNames = new Set(BASIC_TITLES.map(normalizeQuartet));
+export const basicQuartetIds = cards.quartets.filter(q => basicNames.has(normalizeQuartet(q.name))).map(q => q.id);
 export const quartetGroups = (() => {
-  const base = cards.quartets.slice(0, 8);
+  const base = cards.quartets.filter(q => basicQuartetIds.includes(q.id));
   const groups = [{id:"basis",name:"Basiskwartetten",quartets:base}];
-  const extras = cards.quartets.slice(8);
+  const extras = cards.quartets.filter(q => !basicQuartetIds.includes(q.id));
   const byGroup = new Map();
   extras.forEach((q, index) => {
     const label = q.set || q.expansionSet || q.expansion || q.category || `Uitbreidingsset ${Math.floor(index / 8) + 1}`;
@@ -110,7 +120,8 @@ export const quartetGroups = (() => {
 export async function configureQuartets(id, selectedIds) {
   const player = currentPlayer(id);
   const selected = [...new Set(selectedIds)];
-  const baseIds = cards.quartets.slice(0, 8).map(q => q.id);
+  if (basicQuartetIds.length !== 8) throw Error("De 8 basiskwartetten zijn niet correct gekoppeld aan cards.json.");
+  const baseIds = basicQuartetIds;
   if (!baseIds.every(id => selected.includes(id))) throw Error("De 8 basiskwartetten zijn verplicht.");
   if (selected.length < 8) throw Error("Selecteer minimaal 8 kwartetten.");
   if (selected.some(qid => !cards.quartets.some(q => q.id === qid))) throw Error("Onbekend kwartet geselecteerd.");
@@ -129,8 +140,9 @@ export async function startGame(id) {
     if (game.meta.status !== "waiting") throw Error("Het spel is al gestart.");
     const ids = Object.keys(game.players || {}).sort((a, b) => game.players[a].joinedAt - game.players[b].joinedAt);
     if (ids.length < 2) throw Error("Er zijn minimaal twee spelers nodig.");
-    const selected = game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id);
-    const baseIds = cards.quartets.slice(0, 8).map(q => q.id);
+    if (basicQuartetIds.length !== 8) throw Error("De 8 basiskwartetten zijn niet correct gekoppeld aan cards.json.");
+    const selected = game.meta.selectedQuartetIds || basicQuartetIds;
+    const baseIds = basicQuartetIds;
     if (!baseIds.every(id => selected.includes(id))) throw Error("De 8 basiskwartetten zijn verplicht.");
     if (selected.length < 8) throw Error("Selecteer minimaal 8 kwartetten.");
     const deck = shuffle(allCards.filter(c => selected.includes(c.quartetId)));
@@ -201,7 +213,7 @@ export async function confirmQuartet(id, quartetId) {
     game.state.log = log.slice(-20);
     detectQuartets(game, player.uid);
     const total = Object.values(game.players).reduce((n, entry) => n + Object.keys(entry.completed || {}).length, 0);
-    if (total === (game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id)).length) game.meta.status = "finished";
+    if (total === (game.meta.selectedQuartetIds || basicQuartetIds).length) game.meta.status = "finished";
     return game;
   });
 }
@@ -215,7 +227,7 @@ export async function askCard(id, targetId, requestedCardId) {
     if (game.state.turnPlayerId !== player.uid) throw Error("Je bent niet aan de beurt.");
     if (!game.players?.[player.uid] || !game.players?.[targetId] || player.uid === targetId) throw Error("Kies een andere speler.");
     if (Object.keys(game.players[player.uid].pendingQuartets || {}).length) throw Error("Bespreek en bevestig eerst je kwartet.");
-    const activeIds = game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id);
+    const activeIds = game.meta.selectedQuartetIds || basicQuartetIds;
     if (!activeIds.includes(card.quartetId)) throw Error("Dit kwartet doet niet mee aan het spel.");
     const ownHand = toList(game.players[player.uid].hand);
     const targetHand = toList(game.players[targetId].hand);
