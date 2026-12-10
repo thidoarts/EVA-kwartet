@@ -206,3 +206,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 
 .eva-statement-error {color:#a50021;font-weight:700;background:#fff1f3;padding:10px;border-radius:8px;}
 .eva-statement-backdrop .eva-shared-statement button {margin:8px 8px 0 0;}
+
+/* Spelstatus is een vaste, leesbare balk, zonder bestaande spelinteracties te wijzigen. */
+.board .eva-game-status {grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(130px,1fr)) minmax(220px,2fr);gap:10px;padding:13px 22px;background:#e8f6f9;border-bottom:2px solid #a4d2df;align-items:stretch;}
+.eva-status-stat,.eva-status-action {display:flex;flex-direction:column;gap:5px;padding:11px 13px;border-radius:11px;background:white;border:1px solid #c1e0e9;min-width:0;}
+.eva-game-status span {font-size:12px;color:#356477;font-weight:700;}
+.eva-game-status strong {color:#004667;font-size:clamp(14px,1.3vw,17px);line-height:1.35;overflow-wrap:anywhere;}
+.eva-status-action {border-left:5px solid #f2d900;background:#fffde9;}
+@media(max-width:900px){.board .eva-game-status{grid-template-columns:repeat(3,minmax(0,1fr));}.eva-status-action{grid-column:1 / -1;}}
+@media(max-width:520px){.board .eva-game-status{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;}.eva-status-action{grid-column:1 / -1;}}

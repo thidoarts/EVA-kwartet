@@ -278,12 +278,30 @@ export default function App() {
 
   const receivedCard = newCards.length ? hand.find(c => c.id === newCards[0]) : null;
   const acquisition = receivedCard?.id === me?.lastAcquisition?.cardId ? me.lastAcquisition : null;
+  const turnPlayer = game.players?.[game.state?.turnPlayerId];
+  const drawPileCount = list(game.state?.drawPile).length;
+  const totalQuartets = (game.meta?.selectedQuartetIds || basicQuartetIds).length;
+  const completedQuartets = players.reduce((sum, [, p]) => sum + Object.keys(p.completed || {}).length, 0);
+  const myTurn = game.state?.turnPlayerId === player?.uid;
+  const nextAction = pending.length
+    ? "Kies een stelling, bespreek deze samen en bevestig het kwartet."
+    : game.state?.activeStatement
+      ? "Bespreek samen de gekozen stelling."
+      : myTurn
+        ? "Jij bent aan de beurt: kies een speler en een kaart."
+        : `Wacht op ${turnPlayer?.name || "de volgende speler"}.`;
   const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
 
   return <main className="board"><CardStyles />
     <header><div><h1>EVA-Kwartet</h1><span>Spel {gameId}</span></div>
       <div style={{ display:"flex", gap:12, flexWrap:"wrap", alignItems:"center" }}><strong>Beurt {game.state?.turnNumber || 1}</strong>{controls}</div>
     </header>
+    <section className="eva-game-status" aria-label="Spelstatus" aria-live="polite">
+      <div className="eva-status-stat"><span>Aan de beurt</span><strong>{turnPlayer?.name || "Onbekend"}{myTurn ? " (jij)" : ""}</strong></div>
+      <div className="eva-status-stat"><span>Kaarten op stapel</span><strong>{drawPileCount}</strong></div>
+      <div className="eva-status-stat"><span>Kwartetten verzameld</span><strong>{completedQuartets} / {totalQuartets}</strong></div>
+      <div className="eva-status-action"><span>Volgende actie</span><strong>{nextAction}</strong></div>
+    </section>
     <aside><h2>Score</h2>{players.map(([id, p]) => <p key={id} className={game.state?.turnPlayerId === id ? "active" : ""}>{p.name}: {p.quartets || 0} kwartet(ten)</p>)}
       {game.meta?.status === "playing" && <section className="action eva-ask-panel"><h2>Vraag een kaart</h2>
         <p>{pending.length ? "Bevestig eerst je kwartet." : canAsk ? "Jij bent aan de beurt." : "Wacht op je beurt."}</p>
