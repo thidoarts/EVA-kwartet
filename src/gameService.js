@@ -179,13 +179,13 @@ export async function chooseQuartetStatement(id, quartetId, statementId) {
     if (game.meta?.status !== "playing") throw Error("Het spel is niet actief.");
     const participant = game.players?.[player.uid];
     if (!participant?.pendingQuartets?.[quartetId]) throw Error("Je hebt dit kwartet niet om te bespreken.");
-    const quartet = cards.quartets.find(q => q.id === quartetId);
+    const quartet = cards.quartets.find(q => String(q.id) === String(quartetId));
     const statement = quartet?.cards?.find(c => String(c.id) === String(statementId));
     if (!statement) throw Error("Onbekende stelling.");
     game.state.activeStatement = {
       playerId: player.uid, playerName: participant.name,
       quartetId, quartetName: quartet.name, statementId,
-      title: statement.title, text: statement.statement || ""
+      title: statement.title, text: statement.statement || "", selectedAt: now()
     };
     return game;
   });
@@ -197,6 +197,7 @@ export async function confirmQuartet(id, quartetId) {
     if (game.meta.status !== "playing") throw Error("Het spel is niet actief.");
     const p = game.players?.[player.uid];
     if (!p?.pendingQuartets?.[quartetId]) throw Error("Geen kwartet om te bevestigen.");
+    if (game.state?.activeStatement?.playerId !== player.uid || String(game.state.activeStatement.quartetId) !== String(quartetId)) throw Error("Kies eerst een stelling en wacht tot deze bij iedereen zichtbaar is.");
     const quartet = cards.quartets.find(q => q.id === quartetId);
     if (!quartet) throw Error("Onbekend kwartet.");
     const hand = toList(p.hand);

@@ -203,3 +203,6 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 .shell .eva-set-picker {margin:18px 0;padding:18px;border:1px solid #a5d0dd;border-radius:12px;overflow:visible;background:#eef8fa;box-shadow:none;}
 .shell .eva-set-picker h2 {margin-top:0;}
 .shell .eva-set-group {border-top:1px solid #c2dfe7;overflow:visible;}
+
+.eva-statement-error {color:#a50021;font-weight:700;background:#fff1f3;padding:10px;border-radius:8px;}
+.eva-statement-backdrop .eva-shared-statement button {margin:8px 8px 0 0;}

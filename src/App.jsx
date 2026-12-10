@@ -295,18 +295,21 @@ export default function App() {
       {turnNotice && <div className="eva-turn-toast" role="status">Jij bent aan de beurt! Kies een speler en een kaart.</div>}
       {missNotice && <div className="eva-miss-toast" role="status">{missNotice}</div>}
       {game.meta?.status === "finished" && <section><h2>Spel afgelopen</h2><p>Winnaar(s): {players.filter(([, p]) => (p.quartets || 0) === winnerScore).map(([, p]) => p.name).join(", ")}</p></section>}
-      {game.state?.activeStatement && hiddenStatement !== `${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}` && createPortal(<div className="eva-statement-backdrop"><section className="eva-shared-statement" role="status" aria-live="polite"><h2>Stelling voor alle spelers</h2><p><strong>{game.state.activeStatement.playerName}</strong> bespreekt kwartet <strong>{game.state.activeStatement.quartetName}</strong>.</p><h3>{game.state.activeStatement.title}</h3><p>{game.state.activeStatement.text}</p><p>Bespreek deze stelling samen. De speler met het kwartet bevestigt daarna.</p><button type="button" onClick={() => setHiddenStatement(`${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}`)}>Sluiten</button></section></div>, document.body)}
+      {game.state?.activeStatement && hiddenStatement !== `${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}` && createPortal(<div className="eva-statement-backdrop"><section className="eva-shared-statement" role="status" aria-live="polite"><h2>Stelling voor alle spelers</h2><p><strong>{game.state.activeStatement.playerName}</strong> bespreekt kwartet <strong>{game.state.activeStatement.quartetName}</strong>.</p><h3>{game.state.activeStatement.title}</h3><p>{game.state.activeStatement.text}</p><p>Bespreek deze stelling samen.</p>
+        {game.state.activeStatement.playerId === player?.uid && <button type="button" disabled={busy} onClick={() => perform(() => confirmQuartet(gameId,game.state.activeStatement.quartetId))}>Stelling besproken, kwartet bevestigen</button>}
+        {error && <p role="alert" className="eva-statement-error">{error}</p>}
+        <button type="button" onClick={() => setHiddenStatement(`${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}`)}>Sluiten</button></section></div>, document.body)}
       {game.state?.activeStatement && hiddenStatement === `${game.state.activeStatement.playerId}:${game.state.activeStatement.quartetId}:${game.state.activeStatement.statementId}` && <button className="eva-reopen-statement" onClick={() => setHiddenStatement(null)}>Bekijk gekozen stelling</button>}
       {pending.length > 0 && <section ref={pendingTop} className="action" style={{ border:"2px solid #0b7", padding:16, marginBottom:20, scrollMarginTop:16 }}>
         <h2>Kwartet! Kies een stelling</h2><p>Kies een van de vier originele stellingen, bespreek deze met elkaar en bevestig daarna het kwartet.</p>
         {pending.map(([qid, q]) => {
           const quartet = quartetById[qid] || quartets.find(item => item.name === q.name);
           const statements = quartet?.cards?.map(c => ({ id:c.id, title:c.title, text:c.statement })) || [];
-          const selected = game.state?.activeStatement?.playerId === player.uid && game.state?.activeStatement?.quartetId === qid ? game.state.activeStatement.statementId : localStatement[qid] || null;
+          const selected = game.state?.activeStatement?.playerId === player.uid && game.state?.activeStatement?.quartetId === qid ? game.state.activeStatement.statementId : null;
           return <div key={qid}><h3>{q.name}</h3>
-            {statements.length ? <fieldset style={{ border:0, padding:0, margin:0 }}><legend>Kies de stelling die jullie bespreken:</legend>
+            {statements.length ? <fieldset style={{ border:0, padding:0, margin:0 }}><legend>Kies de stelling die jullie bespreken:</legend>{error && <p role="alert" className="eva-statement-error">{error}</p>}
               {statements.map(s => <label className="eva-statement-choice" key={s.id}>
-                <input type="radio" name={`stelling-${qid}`} value={s.id} checked={selected === s.id}
+                <input type="radio" name={`stelling-${qid}`} value={s.id} checked={String(selected || localStatement[qid] || "") === String(s.id)}
                   onChange={() => { setLocalStatement(old => ({...old,[qid]:s.id})); perform(() => chooseQuartetStatement(gameId,qid,s.id)); }} />
                 <strong>{s.title}</strong><br />{s.text}
               </label>)}
