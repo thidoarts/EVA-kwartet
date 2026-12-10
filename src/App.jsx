@@ -120,6 +120,7 @@ export default function App() {
   const [cardOrder, setCardOrder] = useState([]);
   const [newCards, setNewCards] = useState([]);
   const [hiddenStatement, setHiddenStatement] = useState(null);
+  const [localStatement, setLocalStatement] = useState({});
   const [turnNotice, setTurnNotice] = useState(false);
   const [missNotice, setMissNotice] = useState(null);
   const lastResultSeen = useRef(null);
@@ -301,16 +302,16 @@ export default function App() {
         {pending.map(([qid, q]) => {
           const quartet = quartetById[qid] || quartets.find(item => item.name === q.name);
           const statements = quartet?.cards?.map(c => ({ id:c.id, title:c.title, text:c.statement })) || [];
-          const selected = game.state?.activeStatement?.playerId === player.uid && game.state?.activeStatement?.quartetId === qid ? game.state.activeStatement.statementId : null;
+          const selected = game.state?.activeStatement?.playerId === player.uid && game.state?.activeStatement?.quartetId === qid ? game.state.activeStatement.statementId : localStatement[qid] || null;
           return <div key={qid}><h3>{q.name}</h3>
             {statements.length ? <fieldset style={{ border:0, padding:0, margin:0 }}><legend>Kies de stelling die jullie bespreken:</legend>
               {statements.map(s => <label className="eva-statement-choice" key={s.id}>
                 <input type="radio" name={`stelling-${qid}`} value={s.id} checked={selected === s.id}
-                  onChange={() => perform(() => chooseQuartetStatement(gameId,qid,s.id))} />
+                  onChange={() => { setLocalStatement(old => ({...old,[qid]:s.id})); perform(() => chooseQuartetStatement(gameId,qid,s.id)); }} />
                 <strong>{s.title}</strong><br />{s.text}
               </label>)}
             </fieldset> : <p>De vier stellingen zijn niet gevonden in cards.json. Controleer de kwartet-ID.</p>}
-            <button disabled={busy || !selected || !statements.some(s => s.id === selected)}
+            <button disabled={busy || !game.state?.activeStatement || game.state.activeStatement.quartetId !== qid || game.state.activeStatement.playerId !== player.uid}
               onClick={() => perform(() => confirmQuartet(gameId, qid))}>Stelling besproken, kwartet bevestigen</button>
           </div>;
         })}

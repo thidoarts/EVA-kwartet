@@ -180,7 +180,7 @@ export async function chooseQuartetStatement(id, quartetId, statementId) {
     const participant = game.players?.[player.uid];
     if (!participant?.pendingQuartets?.[quartetId]) throw Error("Je hebt dit kwartet niet om te bespreken.");
     const quartet = cards.quartets.find(q => q.id === quartetId);
-    const statement = quartet?.cards.find(c => c.id === statementId);
+    const statement = quartet?.cards?.find(c => String(c.id) === String(statementId));
     if (!statement) throw Error("Onbekende stelling.");
     game.state.activeStatement = {
       playerId: player.uid, playerName: participant.name,
