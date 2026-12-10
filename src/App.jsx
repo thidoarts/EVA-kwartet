@@ -32,12 +32,14 @@ function Card({ card, index }) {
   const path = original ? base + original.replace(/^\//, "") : base + (full.image?.src || "");
   const [src, setSrc] = useState(path);
   const [hovered, setHovered] = useState(false);
+  const cardRef = useRef(null);
+  const [previewWidth, setPreviewWidth] = useState(320);
   useEffect(() => setSrc(path), [path]);
   return (
-    <article className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+    <article ref={cardRef} className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`} onMouseEnter={() => { setPreviewWidth((cardRef.current?.getBoundingClientRect().width || 160) * 2); setHovered(true); }} onMouseLeave={() => setHovered(false)}>
       <img src={src} alt={`${getQName(full)} - ${title}`} draggable="false"
         onError={() => { if (src !== placeholder) setSrc(placeholder); }} />
-      {hovered && createPortal(<div className="eva-card-preview" aria-hidden="true"><img src={src} alt="" /></div>, document.body)}
+      {hovered && createPortal(<div className="eva-card-preview" aria-hidden="true" style={{width:`min(${previewWidth}px, 94vw)`,pointerEvents:"none"}}><img src={src} alt="" /></div>, document.body)}
     </article>
   );
 }
@@ -116,6 +118,7 @@ export default function App() {
   const [cardId, setCardId] = useState("");
   const [busy, setBusy] = useState(false);
   const [cardOrder, setCardOrder] = useState([]);
+  const [newCards, setNewCards] = useState([]);
   const previousHand = useRef(null);
   const [chosenStatements, setChosenStatements] = useState({});
   const previousPending = useRef([]);
@@ -150,6 +153,7 @@ export default function App() {
     }
     const oldIds = previousHand.current.ids;
     const received = currentIds.filter(id => !oldIds.includes(id));
+    if (received.length) setNewCards(queue => [...queue, ...received.filter(id => !queue.includes(id))]);
     setCardOrder(old => {
       const next = [...received, ...old.filter(id => currentIds.includes(id)), ...currentIds.filter(id => !received.includes(id) && !old.includes(id))];
       sessionStorage.setItem(storageKey, JSON.stringify(next));
@@ -179,7 +183,7 @@ export default function App() {
   function leave() {
     localStorage.removeItem("eva-player");
     setGameId(""); setGame(null); setError(""); setRulesOpen(false);
-    setCardOrder([]); previousHand.current = null; previousPending.current = [];
+    setCardOrder([]); setNewCards([]); previousHand.current = null; previousPending.current = [];
     setChosenStatements({});
   }
 
@@ -210,6 +214,7 @@ export default function App() {
     {game.meta.hostId === player?.uid && <button disabled={busy || players.length < 2} onClick={() => perform(() => startGame(gameId))}>Start spel</button>}
     {controls}{warning}</section>{overlay}</main>;
 
+  const receivedCard = newCards.length ? hand.find(c => c.id === newCards[0]) : null;
   const winnerScore = Math.max(0, ...players.map(([, p]) => p.quartets || 0));
 
   return <main className="board"><CardStyles />
@@ -245,10 +250,16 @@ export default function App() {
           </div>;
         })}
       </section>}
-      <h2>Mijn kaarten ({hand.length})</h2><GroupedHand hand={hand} cardOrder={cardOrder} />
+      <h2>Mijn kaarten ({hand.length})</h2><GroupedHand hand={hand.filter(c => !newCards.includes(c.id))} cardOrder={cardOrder} />
       <h2>Mijn verzamelde kwartetten</h2><ul>{Object.values(me?.completed || {}).length ? Object.values(me.completed).map((q, i) => <li key={i}>{q.name}</li>) : <li>Nog geen kwartetten.</li>}</ul>
 
       {warning}
     </section>{overlay}
+    {receivedCard && createPortal(<div className="eva-received-backdrop" role="dialog" aria-modal="true" aria-label="Nieuwe kaart ontvangen"><div className="eva-received-dialog">
+      <h2>Je hebt een nieuwe kaart ontvangen!</h2><p>Klik op de kaart om deze aan je hand toe te voegen.</p>
+      <button className="eva-received-card" onClick={() => setNewCards(old => old.slice(1))} aria-label="Voeg kaart toe aan mijn hand">
+        <img src={(() => { const full = getFull(receivedCard); const original = afbeeldingVoorKaart(full.title || receivedCard.title, getQName(full)); return original ? base + original.replace(/^\//, "") : base + (full.image?.src || ""); })()} alt={getFull(receivedCard).title} />
+      </button><p className="eva-received-hint">Klik op de kaart om hem in je deck te steken</p>
+    </div></div>, document.body)}
   </main>;
 }
