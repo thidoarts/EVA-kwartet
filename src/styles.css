@@ -145,3 +145,54 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
 @media(max-width:800px) {
  .board header::before {width:240px;opacity:.35;background-position:center top;}
 }
+
+:root{font-family:Verdana,Arial,sans-serif;color:#17324d;background:#eef3f6}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}.shell{min-height:100vh;display:grid;place-items:center;padding:24px}.shell section,.hero{width:min(650px,100%);background:#fff;padding:32px;border-radius:14px;box-shadow:0 10px 30px #17324d20}.hero label,.action label{display:grid;gap:6px;margin:14px 0}.hero input,.action select{padding:12px;border:1px solid #9aafbd;border-radius:6px}button{padding:12px 18px;border:0;border-radius:6px;background:#075985;color:white;cursor:pointer}button:disabled{opacity:.45}.or{text-align:center;margin:12px}.error{color:#a21c1c}.note{font-size:12px;background:#fff3cd;padding:10px}.board{display:grid;grid-template-columns:220px 1fr;grid-template-areas:'header header' 'aside play';min-height:100vh}.board header{grid-area:header;background:#075985;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}.board h1{margin:0}.board aside{grid-area:aside;padding:20px;background:#fff}.active{font-weight:bold;border-left:4px solid #f2c94c;padding-left:8px}.play{grid-area:play;padding:24px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px #17324d20}.card img{width:100%;height:130px;object-fit:cover}.card h3,.card p{padding:0 14px}.card p{font-size:12px}.action{margin-top:24px;background:#fff;padding:20px;border-radius:12px}@media(max-width:700px){.board{grid-template-columns:1fr;grid-template-areas:'header' 'aside' 'play'}.board aside{display:flex;gap:12px;overflow:auto}.cards{display:flex;overflow:auto}.card{min-width:220px}}/* Keuzevelden blijven gesloten binnen de breedte van de linkerkolom.
+   De browser mag de geopende keuzelijst breder tonen. */
+.board aside .eva-ask-panel,
+.board aside .eva-ask-panel label { min-width:0; max-width:100%; }
+.board aside .eva-ask-panel label { display:block; }
+.board aside .eva-ask-panel select {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  margin-top:6px;
+  text-overflow:ellipsis;
+}
+
+.eva-set-picker {margin:22px 0;padding:18px;border:2px solid #a5d0dd;border-radius:14px;background:#eef8fa;max-width:900px;}
+.eva-set-group {margin:16px 0;padding:14px;background:white;border:1px solid #c2dfe7;border-radius:10px;}
+.eva-set-group-title {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.eva-set-group-title h3 {margin:0;color:#005781;}
+.eva-set-group-title button {font-size:13px;padding:8px 12px;}
+.eva-set-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:12px;}
+.eva-set-options label {display:flex;gap:8px;align-items:flex-start;line-height:1.4;}
+.eva-set-options input {margin-top:3px;accent-color:#005781;}
+
+.board {grid-template-columns:minmax(300px,330px) minmax(0,1fr)}
+.board header {border-bottom:7px solid #fff125}
+.board aside .eva-ask-panel select {width:100%;max-width:100%;padding:12px 30px 12px 10px;text-overflow:clip}
+.eva-quartet-heading {min-height:44px}
+.eva-quartet-heading h3 {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.eva-card-preview {position:fixed;z-index:2000;top:50%;left:50%;transform:translate(-50%,-50%);max-height:94vh;filter:drop-shadow(0 10px 24px #0007)}
+.eva-card-preview img {display:block;width:100%;max-height:94vh;object-fit:contain}
+.eva-received-backdrop {position:fixed;inset:0;z-index:3000;background:#003e62e8;display:grid;place-items:center;padding:16px}
+.eva-received-dialog {display:flex;flex-direction:column;align-items:center;text-align:center;color:white;max-height:100%;width:100%}
+.eva-received-dialog h2 {margin:0 0 8px;color:white}
+.eva-received-dialog p {max-width:650px;line-height:1.4}
+.eva-received-card {display:block;width:min(360px,90vw);max-height:70vh;padding:0;border:5px solid #fff125;border-radius:12px;background:white;overflow:hidden;cursor:pointer}
+.eva-received-card img {display:block;width:100%;max-height:68vh;object-fit:contain}
+.eva-received-hint {font-weight:bold;color:#fff125}
+.eva-shared-statement {background:#fff;border:3px solid #f2d900;border-left:12px solid #f2d900;border-radius:14px;padding:18px 22px;margin-bottom:22px;box-shadow:0 5px 20px #003e621c}
+.eva-shared-statement h2 {margin:0 0 10px;color:#003e62}
+.eva-shared-statement h3 {margin:12px 0 4px;color:#005781}
+@media(max-width:700px){.board{grid-template-columns:1fr}.board aside{display:block;overflow:visible}}
+
+.eva-turn-toast,.eva-miss-toast {position:fixed;z-index:2500;top:15px;left:50%;transform:translateX(-50%);width:min(650px,calc(100vw - 28px));padding:18px 24px;border-radius:14px;text-align:center;font-size:clamp(17px,2.5vw,23px);font-weight:700;box-shadow:0 12px 35px #002b4770;pointer-events:none}
+.eva-turn-toast {background:#fff125;color:#003e62;border:3px solid #005781}
+.eva-miss-toast {background:#fff;color:#003e62;border:3px solid #f2d900;top:85px}
+
+.eva-statement-backdrop {position:fixed;inset:0;z-index:2800;background:#003e62bd;display:flex;align-items:center;justify-content:center;padding:20px}
+.eva-statement-backdrop .eva-shared-statement {width:min(680px,100%);max-height:calc(100vh - 40px);overflow:auto;margin:0;background:white;border:5px solid #fff125;border-radius:18px;box-shadow:0 20px 60px #001d3580;padding:clamp(20px,4vw,36px)}
+.eva-reopen-statement {margin:12px 0;background:#fff125;color:#003e62;border:2px solid #005781}

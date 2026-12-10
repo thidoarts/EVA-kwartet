@@ -93,6 +93,35 @@ export function subscribe(id, callback, onError) {
   window.addEventListener("eva-local-update", notify);
   return () => window.removeEventListener("eva-local-update", notify);
 }
+export const quartetGroups = (() => {
+  const base = cards.quartets.slice(0, 8);
+  const groups = [{id:"basis",name:"Basiskwartetten",quartets:base}];
+  const extras = cards.quartets.slice(8);
+  const byGroup = new Map();
+  extras.forEach((q, index) => {
+    const label = q.set || q.expansionSet || q.expansion || q.category || `Uitbreidingsset ${Math.floor(index / 8) + 1}`;
+    if (!byGroup.has(label)) byGroup.set(label, []);
+    byGroup.get(label).push(q);
+  });
+  byGroup.forEach((quartets, name) => groups.push({id:`extra-${groups.length}`,name,quartets}));
+  return groups;
+})();
+
+export async function configureQuartets(id, selectedIds) {
+  const player = currentPlayer(id);
+  const selected = [...new Set(selectedIds)];
+  const baseIds = cards.quartets.slice(0, 8).map(q => q.id);
+  if (!baseIds.every(id => selected.includes(id))) throw Error("De 8 basiskwartetten zijn verplicht.");
+  if (selected.length < 8) throw Error("Selecteer minimaal 8 kwartetten.");
+  if (selected.some(qid => !cards.quartets.some(q => q.id === qid))) throw Error("Onbekend kwartet geselecteerd.");
+  return changeGame(id, game => {
+    if (game.meta.hostId !== player.uid) throw Error("Alleen de host mag kwartetten kiezen.");
+    if (game.meta.status !== "waiting") throw Error("De kwartetten kunnen alleen voor de start worden gewijzigd.");
+    game.meta.selectedQuartetIds = selected;
+    return game;
+  });
+}
+
 export async function startGame(id) {
   const player = currentPlayer(id);
   return changeGame(id, game => {
@@ -100,7 +129,11 @@ export async function startGame(id) {
     if (game.meta.status !== "waiting") throw Error("Het spel is al gestart.");
     const ids = Object.keys(game.players || {}).sort((a, b) => game.players[a].joinedAt - game.players[b].joinedAt);
     if (ids.length < 2) throw Error("Er zijn minimaal twee spelers nodig.");
-    const deck = shuffle(allCards);
+    const selected = game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id);
+    const baseIds = cards.quartets.slice(0, 8).map(q => q.id);
+    if (!baseIds.every(id => selected.includes(id))) throw Error("De 8 basiskwartetten zijn verplicht.");
+    if (selected.length < 8) throw Error("Selecteer minimaal 8 kwartetten.");
+    const deck = shuffle(allCards.filter(c => selected.includes(c.quartetId)));
     ids.forEach(uid => { game.players[uid].hand = []; });
     const dealTotal = ids.length * 6;
     if (deck.length < dealTotal) throw Error("Niet genoeg kaarten om elke speler zes kaarten te geven.");
@@ -168,7 +201,7 @@ export async function confirmQuartet(id, quartetId) {
     game.state.log = log.slice(-20);
     detectQuartets(game, player.uid);
     const total = Object.values(game.players).reduce((n, entry) => n + Object.keys(entry.completed || {}).length, 0);
-    if (total === cards.quartets.length) game.meta.status = "finished";
+    if (total === (game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id)).length) game.meta.status = "finished";
     return game;
   });
 }
@@ -182,6 +215,8 @@ export async function askCard(id, targetId, requestedCardId) {
     if (game.state.turnPlayerId !== player.uid) throw Error("Je bent niet aan de beurt.");
     if (!game.players?.[player.uid] || !game.players?.[targetId] || player.uid === targetId) throw Error("Kies een andere speler.");
     if (Object.keys(game.players[player.uid].pendingQuartets || {}).length) throw Error("Bespreek en bevestig eerst je kwartet.");
+    const activeIds = game.meta.selectedQuartetIds || cards.quartets.slice(0,8).map(q => q.id);
+    if (!activeIds.includes(card.quartetId)) throw Error("Dit kwartet doet niet mee aan het spel.");
     const ownHand = toList(game.players[player.uid].hand);
     const targetHand = toList(game.players[targetId].hand);
     if (ownHand.some(c => c.id === requestedCardId)) throw Error("Deze kaart heb je al.");
