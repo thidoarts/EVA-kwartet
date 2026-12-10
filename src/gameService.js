@@ -128,6 +128,24 @@ function detectQuartets(game, uid) {
   player.pendingQuartets = pending;
 }
 
+export async function chooseQuartetStatement(id, quartetId, statementId) {
+  const player = currentPlayer(id);
+  return changeGame(id, game => {
+    if (game.meta?.status !== "playing") throw Error("Het spel is niet actief.");
+    const participant = game.players?.[player.uid];
+    if (!participant?.pendingQuartets?.[quartetId]) throw Error("Je hebt dit kwartet niet om te bespreken.");
+    const quartet = cards.quartets.find(q => q.id === quartetId);
+    const statement = quartet?.cards.find(c => c.id === statementId);
+    if (!statement) throw Error("Onbekende stelling.");
+    game.state.activeStatement = {
+      playerId: player.uid, playerName: participant.name,
+      quartetId, quartetName: quartet.name, statementId,
+      title: statement.title, text: statement.statement || ""
+    };
+    return game;
+  });
+}
+
 export async function confirmQuartet(id, quartetId) {
   const player = currentPlayer(id);
   return changeGame(id, game => {
@@ -142,6 +160,7 @@ export async function confirmQuartet(id, quartetId) {
     p.completed ||= {};
     if (p.completed[quartetId]) throw Error("Dit kwartet is al geteld.");
     p.completed[quartetId] = { name: quartet.name, confirmedAt: now() };
+    if (game.state.activeStatement?.quartetId === quartetId && game.state.activeStatement?.playerId === player.uid) delete game.state.activeStatement;
     delete p.pendingQuartets[quartetId];
     p.quartets = Object.keys(p.completed).length;
     const log = toList(game.state.log);
