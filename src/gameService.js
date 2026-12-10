@@ -69,18 +69,16 @@ export async function joinGame(value, name) {
   const user = await ensureAuth();
   const uid = user?.uid || crypto.randomUUID();
   const newPlayer = { name: name.trim(), joinedAt: now(), isHost: false, quartets: 0, hand: [] };
-  if (configured) {
-    const snap = await get(ref(db, `games/${id}`));
-    if (!snap.exists()) throw Error("Spel niet gevonden. Controleer de spelcode.");
-    if (snap.val().meta?.status !== "waiting") throw Error("Dit spel is al begonnen.");
-    await set(ref(db, `games/${id}/players/${uid}`), newPlayer);
-  } else {
-    const games = readLocal();
-    if (!games[id]) throw Error("Spel niet gevonden in deze browser.");
-    if (games[id].meta.status !== "waiting") throw Error("Dit spel is al begonnen.");
-    games[id].players[uid] = newPlayer;
-    writeLocal(games);
-  }
+  await changeGame(id, game => {
+    if (game.meta?.status !== "waiting") throw Error("Dit spel is al begonnen.");
+    const normalized = name.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL");
+    if (Object.entries(game.players || {}).some(([otherId, p]) => otherId !== uid && p.name.trim().replace(/\s+/g, " ").toLocaleLowerCase("nl-NL") === normalized)) {
+      throw Error("Deze naam is al gekozen. Kies een andere naam.");
+    }
+    game.players ||= {};
+    game.players[uid] = newPlayer;
+    return game;
+  });
   localStorage.setItem("eva-player", JSON.stringify({ uid, name: name.trim(), gameId: id }));
   return id;
 }
@@ -101,7 +99,7 @@ export async function startGame(id) {
     const deck = shuffle(allCards);
     ids.forEach(uid => { game.players[uid].hand = []; });
     const dealTotal = ids.length * 6;
-    if (deck.length < dealTotal) throw Error("Niet genoeg kaarten om iedereen 6 kaarten te geven.");
+    if (deck.length < dealTotal) throw Error("Niet genoeg kaarten voor zes kaarten per speler.");
     deck.slice(0, dealTotal).forEach((card, index) => {
       game.players[ids[index % ids.length]].hand.push(card);
     });
@@ -126,6 +124,18 @@ function detectQuartets(game, uid) {
   player.pendingQuartets = pending;
 }
 
+export async function chooseQuartetStatement(id, quartetId, statementId) {
+ const player = currentPlayer(id);
+ return changeGame(id, game => {
+  const p = game.players?.[player.uid];
+  if (game.meta.status !== "playing" || !p?.pendingQuartets?.[quartetId]) throw Error("Je hebt dit kwartet niet.");
+  const quartet = cards.quartets.find(q => q.id === quartetId);
+  const statement = quartet?.cards.find(c => c.id === statementId);
+  if (!statement) throw Error("Onbekende stelling.");
+  game.state.activeStatement = {playerId:player.uid, playerName:p.name, quartetId, quartetName:quartet.name, statementId, title:statement.title, text:statement.statement};
+  return game;
+ });
+}
 export async function confirmQuartet(id, quartetId) {
   const player = currentPlayer(id);
   return changeGame(id, game => {
@@ -140,6 +150,7 @@ export async function confirmQuartet(id, quartetId) {
     p.completed ||= {};
     if (p.completed[quartetId]) throw Error("Dit kwartet is al geteld.");
     p.completed[quartetId] = { name: quartet.name, confirmedAt: now() };
+    if (game.state.activeStatement?.quartetId === quartetId && game.state.activeStatement?.playerId === player.uid) delete game.state.activeStatement;
     delete p.pendingQuartets[quartetId];
     p.quartets = Object.keys(p.completed).length;
     const log = toList(game.state.log);
@@ -173,16 +184,19 @@ export async function askCard(id, targetId, requestedCardId) {
     if (found >= 0) {
       const [transferred] = targetHand.splice(found, 1);
       ownHand.push(transferred);
+      game.players[player.uid].lastAcquisition = {cardId:transferred.id,type:"asked",from:targetName};
+      game.state.lastResult = {id: now(), type:"success", actorId:player.uid, targetName, cardId:transferred.id};
       game.players[player.uid].hand = ownHand;
       game.players[targetId].hand = targetHand;
       log.push(`${player.name} kreeg ${card.title} van ${targetName} en mag opnieuw vragen.`);
     } else {
-      if (Object.keys(game.players).length === 2) {
+      {
         const pile = toList(game.state.drawPile);
-        if (pile.length) ownHand.push(pile.shift());
+        if (pile.length) { const drawn = pile.shift(); ownHand.push(drawn); game.players[player.uid].lastAcquisition = {cardId:drawn.id,type:"drawn"}; }
         game.players[player.uid].hand = ownHand;
         game.state.drawPile = pile;
       }
+      game.state.lastResult = {id:now(), type:"miss", actorId:player.uid, targetName, nextName:targetName};
       game.state.turnPlayerId = targetId;
       game.state.turnNumber = (game.state.turnNumber || 1) + 1;
       log.push(`${targetName} had ${card.title} niet. ${targetName} is nu aan de beurt.`);

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import cards from "./data/cards.json";
 import { afbeeldingVoorKaart } from "./kaartAfbeeldingen";
-import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, allCards } from "./gameService";
+import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, chooseQuartetStatement, allCards } from "./gameService";
 
 const base = import.meta.env.BASE_URL;
 const placeholder = base + "assets/cards/placeholders/default-card.svg";
@@ -36,10 +36,10 @@ function Card({ card, index }) {
   const [previewWidth, setPreviewWidth] = useState(320);
   useEffect(() => setSrc(path), [path]);
   return (
-    <article ref={cardRef} className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`} onMouseEnter={() => { setPreviewWidth((cardRef.current?.getBoundingClientRect().width || 160) * 2); setHovered(true); }} onMouseLeave={() => setHovered(false)}>
+    <article ref={cardRef} className="eva-original-card" style={{ zIndex: 100 - index }} title={`${getQName(full)} - ${title}`} onMouseEnter={() => {setPreviewWidth((cardRef.current?.getBoundingClientRect().width || 160)*2);setHovered(true);}} onMouseLeave={() => setHovered(false)}>
       <img src={src} alt={`${getQName(full)} - ${title}`} draggable="false"
         onError={() => { if (src !== placeholder) setSrc(placeholder); }} />
-      {hovered && createPortal(<div className="eva-card-preview" aria-hidden="true" style={{width:`min(${previewWidth}px, 94vw)`,pointerEvents:"none"}}><img src={src} alt="" /></div>, document.body)}
+      {hovered && createPortal(<div className="eva-card-preview" aria-hidden="true" style={{width:`min(${previewWidth}px,94vw)`,pointerEvents:"none"}}><img src={src} alt="" /></div>, document.body)}
     </article>
   );
 }
@@ -119,8 +119,12 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [cardOrder, setCardOrder] = useState([]);
   const [newCards, setNewCards] = useState([]);
+  const [turnNotice, setTurnNotice] = useState(false);
+  const [missNotice, setMissNotice] = useState(null);
+  const lastResultSeen = useRef(null);
+  const previousTurn = useRef(null);
   const previousHand = useRef(null);
-  const [chosenStatements, setChosenStatements] = useState({});
+
   const previousPending = useRef([]);
   const pendingTop = useRef(null);
 
@@ -136,6 +140,31 @@ export default function App() {
   const pending = Object.entries(me?.pendingQuartets || {});
   const pendingKey = pending.map(([id]) => id).sort().join("|");
   const handKey = hand.map(c => c.id).sort().join("|");
+
+  useEffect(() => {
+    if (game?.meta?.status !== "playing" || !player?.uid) return;
+    const isMyTurn = game.state?.turnPlayerId === player.uid;
+    if (previousTurn.current !== game.state?.turnPlayerId) {
+      previousTurn.current = game.state?.turnPlayerId;
+      if (isMyTurn) {
+        setTurnNotice(true);
+        const timer = setTimeout(() => setTurnNotice(false), 4500);
+        return () => clearTimeout(timer);
+      }
+      setTurnNotice(false);
+    }
+  }, [game?.state?.turnPlayerId, game?.meta?.status, player?.uid]);
+
+  useEffect(() => {
+    const result = game?.state?.lastResult;
+    if (!result || !player?.uid || lastResultSeen.current === result.id) return;
+    lastResultSeen.current = result.id;
+    if (result.type === "miss" && result.actorId === player.uid) {
+      setMissNotice(`Helaas, ${result.targetName} had de kaart niet. ${result.nextName} is nu aan de beurt.`);
+      const timer = setTimeout(() => setMissNotice(null), 4200);
+      return () => clearTimeout(timer);
+    }
+  }, [game?.state?.lastResult, player?.uid]);
 
   // Newly acquired cards are put at the top. Existing order stays stable.
   useEffect(() => {
@@ -153,7 +182,7 @@ export default function App() {
     }
     const oldIds = previousHand.current.ids;
     const received = currentIds.filter(id => !oldIds.includes(id));
-    if (received.length) setNewCards(queue => [...queue, ...received.filter(id => !queue.includes(id))]);
+    if (received.length) setNewCards(queue => [...queue,...received.filter(id => !queue.includes(id))]);
     setCardOrder(old => {
       const next = [...received, ...old.filter(id => currentIds.includes(id)), ...currentIds.filter(id => !received.includes(id) && !old.includes(id))];
       sessionStorage.setItem(storageKey, JSON.stringify(next));
@@ -231,18 +260,21 @@ export default function App() {
       </section>}
     </aside>
     <section className="play">
+      {turnNotice && <div className="eva-turn-toast" role="status">Jij bent aan de beurt! Kies een speler en een kaart.</div>}
+      {missNotice && <div className="eva-miss-toast" role="status">{missNotice}</div>}
       {game.meta?.status === "finished" && <section><h2>Spel afgelopen</h2><p>Winnaar(s): {players.filter(([, p]) => (p.quartets || 0) === winnerScore).map(([, p]) => p.name).join(", ")}</p></section>}
+      {game.state?.activeStatement && <section className="eva-shared-statement" role="status" aria-live="polite"><h2>Stelling voor alle spelers</h2><p><strong>{game.state.activeStatement.playerName}</strong> bespreekt kwartet <strong>{game.state.activeStatement.quartetName}</strong>.</p><h3>{game.state.activeStatement.title}</h3><p>{game.state.activeStatement.text}</p><p>Bespreek deze stelling samen. De speler met het kwartet bevestigt daarna.</p></section>}
       {pending.length > 0 && <section ref={pendingTop} className="action" style={{ border:"2px solid #0b7", padding:16, marginBottom:20, scrollMarginTop:16 }}>
         <h2>Kwartet! Kies een stelling</h2><p>Kies een van de vier originele stellingen, bespreek deze met elkaar en bevestig daarna het kwartet.</p>
         {pending.map(([qid, q]) => {
           const quartet = quartetById[qid] || quartets.find(item => item.name === q.name);
           const statements = quartet?.cards?.map(c => ({ id:c.id, title:c.title, text:c.statement })) || [];
-          const selected = chosenStatements[qid];
+          const selected = game.state?.activeStatement?.playerId === player.uid && game.state?.activeStatement?.quartetId === qid ? game.state.activeStatement.statementId : null;
           return <div key={qid}><h3>{q.name}</h3>
             {statements.length ? <fieldset style={{ border:0, padding:0, margin:0 }}><legend>Kies de stelling die jullie bespreken:</legend>
               {statements.map(s => <label className="eva-statement-choice" key={s.id}>
                 <input type="radio" name={`stelling-${qid}`} value={s.id} checked={selected === s.id}
-                  onChange={() => setChosenStatements(old => ({ ...old, [qid]:s.id }))} />
+                  onChange={() => perform(() => chooseQuartetStatement(gameId,qid,s.id))} />
                 <strong>{s.title}</strong><br />{s.text}
               </label>)}
             </fieldset> : <p>De vier stellingen zijn niet gevonden in cards.json. Controleer de kwartet-ID.</p>}
@@ -256,13 +288,12 @@ export default function App() {
 
       {warning}
     </section>{overlay}
-    {receivedCard && createPortal(<div className="eva-received-backdrop" role="dialog" aria-modal="true" aria-label="Nieuwe kaart ontvangen"><div className="eva-received-dialog">
-      <h2>{acquisition?.type === "asked" ? "Goed gevraagd!" : acquisition?.type === "drawn" ? "Helaas, je had het fout!" : "Je hebt een nieuwe kaart ontvangen!"}</h2>
-      <p className="eva-received-result">{acquisition?.type === "asked" ? `Je hebt de gevraagde kaart gekregen van ${acquisition.from}. Je mag opnieuw vragen.` : acquisition?.type === "drawn" ? "De gevraagde kaart was er niet. Je hebt een nieuwe kaart van de stapel getrokken. Je beurt is voorbij." : "Je hebt een kaart ontvangen."}</p>
+    {receivedCard && createPortal(<div className="eva-received-backdrop" role="dialog" aria-modal="true"><div className="eva-received-dialog">
+      <h2>{acquisition?.type === "asked" ? `Kaart ontvangen van ${acquisition.from}` : acquisition?.type === "drawn" ? "Kaart van de stapel" : "Nieuwe kaart ontvangen!"}</h2>
+      <p>{acquisition?.type === "asked" ? "Goed gevraagd! Je mag opnieuw vragen." : acquisition?.type === "drawn" ? "Je hebt een kaart van de stapel getrokken." : "Klik op de kaart om verder te gaan."}</p>
       <p>Klik op de kaart om deze aan je hand toe te voegen.</p>
-      <button className="eva-received-card" onClick={() => setNewCards(old => old.slice(1))} aria-label="Voeg kaart toe aan mijn hand">
-        <img src={(() => { const full = getFull(receivedCard); const original = afbeeldingVoorKaart(full.title || receivedCard.title, getQName(full)); return original ? base + original.replace(/^\//, "") : base + (full.image?.src || ""); })()} alt={getFull(receivedCard).title} />
-      </button><p className="eva-received-hint">Klik op de kaart om hem in je deck te steken</p>
-    </div></div>, document.body)}
+      <button className="eva-received-card" onClick={() => setNewCards(old => old.slice(1))} aria-label="Voeg kaart toe aan mijn hand"><img src={(() => {const full=getFull(receivedCard);const original=afbeeldingVoorKaart(full.title || receivedCard.title,getQName(full));return original ? base+original.replace(/^\//,"") : base+(full.image?.src||"");})()} alt={getFull(receivedCard).title}/></button>
+      <p className="eva-received-hint">Klik op de kaart om hem in je deck te steken</p>
+    </div></div>,document.body)}
   </main>;
 }
