@@ -100,7 +100,8 @@ export async function startGame(id) {
     if (ids.length < 2) throw Error("Er zijn minimaal twee spelers nodig.");
     const deck = shuffle(allCards);
     ids.forEach(uid => { game.players[uid].hand = []; });
-    const dealTotal = ids.length === 2 && deck.length >= 12 ? 12 : deck.length;
+    const dealTotal = ids.length * 6;
+    if (deck.length < dealTotal) throw Error("Niet genoeg kaarten om iedereen 6 kaarten te geven.");
     deck.slice(0, dealTotal).forEach((card, index) => {
       game.players[ids[index % ids.length]].hand.push(card);
     });
@@ -172,18 +173,13 @@ export async function askCard(id, targetId, requestedCardId) {
     if (found >= 0) {
       const [transferred] = targetHand.splice(found, 1);
       ownHand.push(transferred);
-      game.players[player.uid].lastAcquisition = { cardId: transferred.id, type: "asked", from: targetName };
       game.players[player.uid].hand = ownHand;
       game.players[targetId].hand = targetHand;
       log.push(`${player.name} kreeg ${card.title} van ${targetName} en mag opnieuw vragen.`);
     } else {
       if (Object.keys(game.players).length === 2) {
         const pile = toList(game.state.drawPile);
-        if (pile.length) {
-          const drawn = pile.shift();
-          ownHand.push(drawn);
-          game.players[player.uid].lastAcquisition = { cardId: drawn.id, type: "drawn" };
-        }
+        if (pile.length) ownHand.push(pile.shift());
         game.players[player.uid].hand = ownHand;
         game.state.drawPile = pile;
       }
