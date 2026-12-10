@@ -86,3 +86,39 @@ button:focus-visible, select:focus-visible, input:focus-visible {outline:3px sol
  .shell section::before,.hero::before {height:150px;padding:15px 18px;font-size:23px;background-size:auto 83%;}
  .board header {background:linear-gradient(90deg,#005781 0%,#005781cc 100%),url("./assets/eva/personages.png") right bottom/auto 100% no-repeat,#005781;}
 }
+
+/* Rustige, leesbare banner: tekst en illustratie blijven gescheiden. */
+.shell section::before,.hero::before {
+ content:"Kwartet\A over veiligheid";
+ white-space:pre-line;
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ box-sizing:border-box;
+ height:215px;
+ padding:20px 0 20px 26px;
+ color:#005781;
+ font:700 clamp(21px,3.4vw,29px)/1.22 Verdana,Arial,sans-serif;
+ letter-spacing:-.035em;
+ text-shadow:none;
+ background:linear-gradient(90deg,#fff125 0%,#fff125 43%,#80bbd0 43%,#80bbd0 100%);
+ position:relative;
+ overflow:hidden;
+}
+/* De personen staan rechts, zonder zichtbare naad of overlap met de tekst. */
+.shell section,.hero {position:relative;}
+.shell section::after,.hero::after {
+ content:"";
+ position:absolute;
+ top:9px;
+ right:0;
+ width:57%;
+ height:206px;
+ background:url("./assets/eva/personages-schoon.png") right bottom/contain no-repeat;
+ pointer-events:none;
+}
+.shell section h1,.hero h1 {font-size:28px;margin-top:16px;}
+@media(max-width:700px) {
+ .shell section::before,.hero::before {height:165px;padding-left:18px;font-size:clamp(17px,4vw,23px);background:linear-gradient(90deg,#fff125 0%,#fff125 48%,#80bbd0 48%,#80bbd0 100%);}
+ .shell section::after,.hero::after {height:156px;width:52%;}
+}
