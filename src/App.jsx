@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import cards from "./data/cards.json";
 import { afbeeldingVoorKaart } from "./kaartAfbeeldingen";
-import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, configureQuartets, quartetGroups, basicQuartetIds, allCards } from "./gameService";
+import { createGame, joinGame, startGame, subscribe, askCard, confirmQuartet, chooseQuartetStatement, configureQuartets, quartetGroups, basicQuartetIds, allCards } from "./gameService";
 
 const base = import.meta.env.BASE_URL;
 const placeholder = base + "assets/cards/placeholders/default-card.svg";
@@ -215,7 +215,7 @@ export default function App() {
     localStorage.removeItem("eva-player");
     setGameId(""); setGame(null); setError(""); setRulesOpen(false);
     setCardOrder([]); setNewCards([]); previousHand.current = null; previousPending.current = [];
-    setChosenStatements({});
+    setLocalStatement({});
   }
 
   const controls = <><button type="button" onClick={() => setRulesOpen(true)}>Spelregels</button>{gameId && <button type="button" onClick={leave}>Verlaat spel</button>}</>;
